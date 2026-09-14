@@ -6,7 +6,7 @@ import { href, type Lang } from '@/lib/i18n'
 
 export default function ThankYou({ lang }: { lang: Lang }) {
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         title={lang === 'ar' ? 'وصلتنا رسالتك' : 'Your message is with us'}
@@ -31,6 +31,6 @@ export default function ThankYou({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

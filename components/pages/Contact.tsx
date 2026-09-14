@@ -14,7 +14,7 @@ export default function Contact({ lang }: { lang: Lang }) {
   ]
 
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         eyebrow={UI.startConversation[lang]}
@@ -47,6 +47,6 @@ export default function Contact({ lang }: { lang: Lang }) {
           <EnquiryForm lang={lang} />
         </div>
       </section>
-    </>
+    </div>
   )
 }

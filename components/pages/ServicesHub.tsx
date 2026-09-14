@@ -6,7 +6,7 @@ import { plain, type Lang } from '@/lib/i18n'
 
 export default function ServicesHub({ lang }: { lang: Lang }) {
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         eyebrow={UI.eyebrow.whatWeDo[lang]}
@@ -26,6 +26,6 @@ export default function ServicesHub({ lang }: { lang: Lang }) {
         title={plain(HOME.contact.title[lang])}
         note={HOME.contact.note[lang]}
       />
-    </>
+    </div>
   )
 }

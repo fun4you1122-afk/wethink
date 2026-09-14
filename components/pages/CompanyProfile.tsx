@@ -17,7 +17,7 @@ import { toArabicDigits, type Lang } from '@/lib/i18n'
  */
 export default function CompanyProfile({ lang }: { lang: Lang }) {
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         eyebrow={UI.eyebrow.companyProfile[lang]}
@@ -110,6 +110,6 @@ export default function CompanyProfile({ lang }: { lang: Lang }) {
       </section>
 
       <EnquiryStrip lang={lang} title={COMPANY.line[lang]} note={HOME.contact.note[lang]} />
-    </>
+    </div>
   )
 }

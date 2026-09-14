@@ -14,7 +14,7 @@ const VALUES: Record<Lang, string[]> = {
 
 export default function About({ lang }: { lang: Lang }) {
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         eyebrow={UI.eyebrow.whoWeAre[lang]}
@@ -74,6 +74,6 @@ export default function About({ lang }: { lang: Lang }) {
       )}
 
       <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
-    </>
+    </div>
   )
 }

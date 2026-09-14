@@ -1,5 +1,5 @@
-import Home from '@/components/pages/Home'
+import HomeLight from '@/components/pages/HomeLight'
 
 export default function Page() {
-  return <Home lang="ar" />
+  return <HomeLight lang="ar" />
 }

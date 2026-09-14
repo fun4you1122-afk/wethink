@@ -1,47 +1,49 @@
-import Hero from '@/components/home/Hero'
+import HomeHero from '@/components/HomeHero'
 import TrustStrip from '@/components/home/TrustStrip'
 import CaseRail from '@/components/home/CaseRail'
-import WordMarquee from '@/components/home/WordMarquee'
-import WhoWeAre from '@/components/home/WhoWeAre'
-import ProofNumbers from '@/components/home/ProofNumbers'
+import Welcome from '@/components/Welcome'
+import Stats from '@/components/Stats'
 import FeatureBand from '@/components/home/FeatureBand'
-import ServiceSplit from '@/components/home/ServiceSplit'
-import Chapters from '@/components/home/Chapters'
-import DepthChapter from '@/components/home/DepthChapter'
+import OrbitalServices from '@/components/OrbitalServices'
+import ScrollPath from '@/components/ScrollPath'
+import DepthScroll from '@/components/DepthScroll'
+import HowWeWork from '@/components/HowWeWork'
 import Magazine from '@/components/home/Magazine'
 import InsightCards from '@/components/home/InsightCards'
-import FilmManifesto from '@/components/home/FilmManifesto'
 import ContactStrip from '@/components/home/ContactStrip'
-import { COMPANY } from '@/content/company'
 import type { Lang } from '@/lib/i18n'
 
 /**
- * The home page reads in one order in both languages: arrive, prove, show
- * the work, say who we are, count what we can count, tell the fullest
- * story, lay out the five lines, say how we think, show the work
- * happening, show where we have been, share what we are thinking about,
- * and open a way in.
+ * The home page: the components the company already had, in the order the
+ * rebuild arrived at.
  *
- * No two pinned scenes sit next to each other: the free-scrolling chapters
- * separate the depth chapter from the magazine.
+ * The look is the one that was there before, because that is the one the
+ * founder recognises as hers. What changed is the sequence and what each
+ * section is allowed to claim: proof by name in the first scroll, honest
+ * figures, and a way in at the end.
  */
 export default function Home({ lang }: { lang: Lang }) {
   return (
     <>
-      <Hero lang={lang} />
-      <TrustStrip lang={lang} />
-      <CaseRail lang={lang} />
-      <WordMarquee text={COMPANY.slogan[lang]} lang={lang} />
-      <WhoWeAre lang={lang} />
-      <ProofNumbers lang={lang} />
-      <FeatureBand lang={lang} />
-      <ServiceSplit lang={lang} />
-      <DepthChapter lang={lang} />
-      <Chapters lang={lang} />
-      <Magazine lang={lang} />
-      <InsightCards lang={lang} />
-      <FilmManifesto lang={lang} />
-      <ContactStrip lang={lang} />
+      <HomeHero />
+      <div className="newkit">
+        <TrustStrip lang={lang} />
+        <CaseRail lang={lang} />
+      </div>
+      <Welcome />
+      <div className="newkit">
+        <Stats />
+        <FeatureBand lang={lang} />
+      </div>
+      <OrbitalServices />
+      <ScrollPath className="mx-auto -mt-16 mb-2 h-[240px] max-w-[180px] sm:h-[320px]" />
+      <DepthScroll />
+      <HowWeWork />
+      <div className="newkit">
+        <Magazine lang={lang} />
+        <InsightCards lang={lang} />
+        <ContactStrip lang={lang} />
+      </div>
     </>
   )
 }

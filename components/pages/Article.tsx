@@ -20,7 +20,7 @@ export default function Article({ lang, slug }: { lang: Lang; slug: string }) {
   const others = POSTS.filter((x) => x.slug !== slug)
 
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         crumb={{ label: UI.eyebrow.latestThinking[lang], path: '/blog' }}
@@ -68,6 +68,6 @@ export default function Article({ lang, slug }: { lang: Lang; slug: string }) {
       )}
 
       <EnquiryStrip lang={lang} title={HOME.contact.title[lang]} note={HOME.contact.note[lang]} />
-    </>
+    </div>
   )
 }

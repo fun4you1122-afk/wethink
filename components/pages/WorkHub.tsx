@@ -10,7 +10,7 @@ import { href, plain, type Lang } from '@/lib/i18n'
 
 export default function WorkHub({ lang }: { lang: Lang }) {
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         eyebrow={UI.eyebrow.featuredWork[lang]}
@@ -60,6 +60,6 @@ export default function WorkHub({ lang }: { lang: Lang }) {
       </section>
 
       <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
-    </>
+    </div>
   )
 }

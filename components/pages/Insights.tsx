@@ -6,7 +6,7 @@ import { plain, type Lang } from '@/lib/i18n'
 
 export default function Insights({ lang }: { lang: Lang }) {
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         eyebrow={UI.eyebrow.latestThinking[lang]}
@@ -19,6 +19,6 @@ export default function Insights({ lang }: { lang: Lang }) {
       />
       <InsightCards lang={lang} />
       <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
-    </>
+    </div>
   )
 }

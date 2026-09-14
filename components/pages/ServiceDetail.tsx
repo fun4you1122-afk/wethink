@@ -19,7 +19,7 @@ export default function ServiceDetail({ lang, slug }: { lang: Lang; slug: string
   const related = WORK.filter((w) => w.lines.includes(s.id))
 
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         crumb={{ label: UI.eyebrow.whatWeDo[lang], path: '/services' }}
@@ -54,7 +54,7 @@ export default function ServiceDetail({ lang, slug }: { lang: Lang; slug: string
       )}
 
       <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
-    </>
+    </div>
   )
 }
 

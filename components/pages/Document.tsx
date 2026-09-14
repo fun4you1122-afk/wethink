@@ -15,7 +15,7 @@ export default function DocumentPage({ lang, doc }: { lang: Lang; doc: Doc }) {
     month: 'long',
   })
   return (
-    <>
+    <div className="newkit">
       <PageBanner lang={lang} title={doc.title[lang]} intro={doc.intro?.[lang]} />
       <section className="section-y">
         <div className="container-w prose">
@@ -34,6 +34,6 @@ export default function DocumentPage({ lang, doc }: { lang: Lang; doc: Doc }) {
           )}
         </div>
       </section>
-    </>
+    </div>
   )
 }

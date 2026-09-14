@@ -21,7 +21,7 @@ export default function CaseStudy({ lang, slug }: { lang: Lang; slug: string }) 
   ]
 
   return (
-    <>
+    <div className="newkit">
       <PageBanner
         lang={lang}
         crumb={{ label: UI.allWork[lang], path: '/work' }}
@@ -81,6 +81,6 @@ export default function CaseStudy({ lang, slug }: { lang: Lang; slug: string }) 
       )}
 
       <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
-    </>
+    </div>
   )
 }
