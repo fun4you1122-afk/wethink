@@ -383,6 +383,8 @@ html[data-motion="reduce"] *::after {
   border-radius: 2px;
   transition: transform var(--t-line) var(--ease-house);
 }
+/* the class sets display, so the hidden attribute needs to outrank it */
+.nav-drawer[hidden] { display: none; }
 .nav-drawer {
   border-block-start: 1px solid var(--hairline);
   background: var(--white);
@@ -1057,3 +1059,15 @@ html[data-motion="reduce"] .mag-card { position: static; transform: none !import
   .cp-screens { grid-template-columns: 1fr 1fr; }
   .cp-screen-wide { grid-column: 1 / -1; }
 }
+
+/* ── the closing film ──────────────────────────────────── */
+.film { background: var(--white); }
+.film-line {
+  font-size: clamp(32px, 5.4vw, 68px);
+  letter-spacing: -0.032em;
+  max-width: 18ch;
+}
+[dir="rtl"] .film-line { letter-spacing: 0; }
+.film-line em { font-style: normal; background: var(--ramp); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.film-frame { margin-block-start: clamp(28px, 4vw, 48px); }
+.film-cta { margin-block-start: 26px; }

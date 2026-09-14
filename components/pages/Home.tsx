@@ -10,6 +10,7 @@ import Chapters from '@/components/home/Chapters'
 import DepthChapter from '@/components/home/DepthChapter'
 import Magazine from '@/components/home/Magazine'
 import InsightCards from '@/components/home/InsightCards'
+import FilmManifesto from '@/components/home/FilmManifesto'
 import ContactStrip from '@/components/home/ContactStrip'
 import { COMPANY } from '@/content/company'
 import type { Lang } from '@/lib/i18n'
@@ -39,6 +40,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <Chapters lang={lang} />
       <Magazine lang={lang} />
       <InsightCards lang={lang} />
+      <FilmManifesto lang={lang} />
       <ContactStrip lang={lang} />
     </>
   )
