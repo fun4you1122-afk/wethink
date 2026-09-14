@@ -1034,3 +1034,26 @@ html[data-motion="reduce"] .mag-card { position: static; transform: none !import
 .team-bio { margin-block-start: 10px; font-size: 15.5px; line-height: 1.6; max-width: 46ch; }
 @media (min-width: 760px) { .team-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
 .contact-page .channels { margin-block-start: 0; }
+
+/* ── prose ─────────────────────────────────────────────── */
+.prose { max-width: 68ch; display: grid; gap: 20px; font-size: 17.5px; line-height: 1.7; }
+.prose-meta { font-size: 14px; color: var(--muted); }
+.prose-h { margin-block-start: 22px; font-size: clamp(21px, 2.4vw, 28px); }
+
+.nf { display: grid; gap: 20px; justify-items: start; max-width: 56ch; padding-block: 40px; }
+.nf-title { font-size: clamp(32px, 5vw, 56px); }
+.nf-links { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 10px; }
+
+/* ── the company profile page ──────────────────────────── */
+.cp-top { padding-block-end: clamp(28px, 4vw, 48px); }
+.cp-top-grid { display: grid; gap: 28px; align-items: end; }
+.cp-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (min-width: 900px) { .cp-top-grid { grid-template-columns: 1.2fr auto; } }
+.cp-systems { background: var(--white); }
+.cp-systems-note { margin-block-start: 16px; font-size: 17px; }
+.cp-screens { margin-block-start: 36px; display: grid; gap: 24px; }
+.cp-screen { background: var(--paper); border-radius: var(--r-card); padding: 16px; box-shadow: inset 0 0 0 1px var(--hairline); }
+@media (min-width: 900px) {
+  .cp-screens { grid-template-columns: 1fr 1fr; }
+  .cp-screen-wide { grid-column: 1 / -1; }
+}
