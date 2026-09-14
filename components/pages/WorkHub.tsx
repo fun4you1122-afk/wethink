@@ -6,7 +6,7 @@ import { CLIENT_MARKS, WORK } from '@/content/work'
 import { SERVICES, serviceShort } from '@/content/services'
 import { HOME } from '@/content/home'
 import { UI } from '@/content/ui'
-import { href, type Lang } from '@/lib/i18n'
+import { href, plain, type Lang } from '@/lib/i18n'
 
 export default function WorkHub({ lang }: { lang: Lang }) {
   return (
@@ -59,7 +59,7 @@ export default function WorkHub({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <EnquiryStrip lang={lang} title={HOME.contact.title[lang]} note={HOME.contact.note[lang]} />
+      <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
     </>
   )
 }

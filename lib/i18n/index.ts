@@ -62,6 +62,11 @@ export function stripLang(pathname: string): string {
   return pathname.replace(/^\/ar(?=\/|$)/, '') || '/'
 }
 
+/** The plain form of a string that carries a highlighted word. */
+export function plain(text: string): string {
+  return text.replace(/<\/?em>/g, '')
+}
+
 /** Arabic-Indic digits, used only where a figure is decorative rather than data. */
 export function toArabicDigits(s: string): string {
   return s.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)])

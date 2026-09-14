@@ -70,6 +70,50 @@
 }
 
 @layer components {
+  /* ── colour on the page ──────────────────────────────
+     The ground is paper, but it is not blank. Two soft blooms per band,
+     cyan and violet at low strength, give the page the light the brand
+     already has. Nothing here is a fill; they are washes. */
+  .bloom {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bloom::before,
+  .bloom::after {
+    content: "";
+    position: absolute;
+    width: 58vw;
+    height: 58vw;
+    max-width: 860px;
+    max-height: 860px;
+    border-radius: 50%;
+    filter: blur(90px);
+  }
+  .bloom::before {
+    inset-inline-start: -14vw;
+    inset-block-start: -18vw;
+    background: radial-gradient(circle, rgb(3 207 242 / 0.52), rgb(3 207 242 / 0) 70%);
+  }
+  .bloom::after {
+    inset-inline-end: -16vw;
+    inset-block-end: -22vw;
+    background: radial-gradient(circle, rgb(152 60 252 / 0.42), rgb(152 60 252 / 0) 70%);
+  }
+  .bloom-warm::after {
+    background: radial-gradient(circle, rgb(236 72 153 / 0.22), rgb(236 72 153 / 0) 68%);
+  }
+  .on-bloom { position: relative; z-index: 1; }
+
+  /* a section that runs to both edges of the window */
+  .bleed {
+    width: 100vw;
+    margin-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+
   .container-w {
     width: 100%;
     max-width: var(--container);
@@ -516,14 +560,14 @@ main { padding-block-start: 72px; }
 html[data-motion="reduce"] .reveal-armed { opacity: 1; transform: none; }
 
 /* ── the hero ──────────────────────────────────────────── */
-.hero { padding-block: clamp(40px, 6vw, 72px) clamp(56px, 7vw, 96px); }
+.hero { position: relative; padding-block: clamp(40px, 6vw, 72px) 0; overflow: hidden; }
 .hero-eyebrow { display: block; }
 .hero-title {
   margin-block-start: 18px;
-  font-size: clamp(40px, 7.2vw, 84px);
-  line-height: 0.99;
-  letter-spacing: -0.035em;
-  max-width: 15ch;
+  font-size: clamp(46px, 9vw, 118px);
+  line-height: 0.94;
+  letter-spacing: -0.042em;
+  max-width: 13ch;
 }
 [dir="rtl"] .hero-title { letter-spacing: 0; line-height: 1.22; }
 .hero-title em { font-style: normal; }
@@ -546,6 +590,7 @@ html[data-motion="reduce"] .reveal-armed { opacity: 1; transform: none; }
 [dir="rtl"] .hero-creds-line { line-height: 1.5; }
 .hero-creds-sub { margin-block-start: 12px; font-size: 15px; line-height: 1.6; }
 .hero-frame { position: relative; margin-block-start: clamp(36px, 5vw, 64px); }
+.hero-frame .slot { border-radius: var(--r-media); }
 .pill {
   position: absolute;
   inset-block-start: -18px;
@@ -619,7 +664,8 @@ html[data-motion="reduce"] .reveal-armed { opacity: 1; transform: none; }
 .marq-dash { display: block; width: 120px; height: 1px; background: var(--hairline); }
 
 /* ── who we are ────────────────────────────────────────── */
-.who-grid { display: grid; gap: clamp(32px, 5vw, 64px); align-items: center; }
+.who { position: relative; overflow: hidden; }
+.who-grid { position: relative; z-index: 1; display: grid; gap: clamp(32px, 5vw, 64px); align-items: center; }
 .who-statement {
   margin-block-start: 18px;
   font-size: clamp(27px, 3.6vw, 44px);
@@ -657,6 +703,7 @@ html[data-motion="reduce"] .reveal-armed { opacity: 1; transform: none; }
 @media (min-width: 700px) { .num-row { grid-template-columns: minmax(260px, 22%) 1fr; column-gap: 48px; } }
 
 /* ── the work rail ─────────────────────────────────────── */
+.rail-sec { position: relative; overflow: hidden; }
 .rail-head { display: grid; gap: 18px; align-items: end; }
 .rail-title { margin-block-start: 14px; font-size: clamp(30px, 4.2vw, 50px); }
 .rail-note { font-size: 17px; }
@@ -759,17 +806,41 @@ html[data-motion="reduce"] .reveal-armed { opacity: 1; transform: none; }
   .split-media { display: block; position: sticky; top: 104px; }
 }
 
-/* ── the chapters ──────────────────────────────────────── */
+/* ── the chapters, full width ──────────────────────────── */
+.chapters { padding-block: var(--section-y) 0; }
+.chapters-head { margin-block-end: clamp(28px, 4vw, 48px); }
 .chapters-title { margin-block-start: 14px; font-size: clamp(30px, 4.2vw, 50px); }
-.chapters-list { margin-block-start: 44px; display: grid; gap: 44px; }
-.chapter { display: grid; gap: 22px; align-items: center; }
-.chapter-n { font-size: 13px; font-weight: 600; color: var(--violet-strong); font-variant-numeric: tabular-nums; }
-.chapter-k { margin-block-start: 10px; font-size: clamp(22px, 2.6vw, 30px); }
-.chapter-v { margin-block-start: 12px; font-size: 16.5px; line-height: 1.6; max-width: 48ch; }
-@media (min-width: 860px) {
-  .chapter { grid-template-columns: 1fr 1fr; gap: 48px; }
-  .chapter:nth-child(even) .chapter-media { order: 2; }
+.band {
+  position: relative;
+  width: 100vw;
+  margin-inline-start: 50%;
+  transform: translateX(-50%);
+  min-height: min(76vh, 680px);
+  display: grid;
+  align-items: end;
+  overflow: hidden;
 }
+.band + .band { margin-block-start: 0; }
+.band-media { position: absolute; inset: 0; }
+.band-media .slot { height: 100%; aspect-ratio: auto !important; }
+.band-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(var(--ink-rgb) / 0) 26%, rgb(var(--ink-rgb) / 0.30) 58%, rgb(var(--ink-rgb) / 0.84) 100%);
+}
+.band-copy {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(32px, 5vw, 64px);
+  color: #fff;
+  display: grid;
+  gap: 10px;
+}
+.band-n { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: #9BE9FA; font-variant-numeric: tabular-nums; }
+[dir="rtl"] .band-n { letter-spacing: 0; }
+.band-k { color: #fff; font-size: clamp(30px, 5.2vw, 62px); letter-spacing: -0.032em; }
+[dir="rtl"] .band-k { letter-spacing: 0; }
+.band-v { font-size: clamp(16px, 1.8vw, 20px); line-height: 1.55; color: rgb(255 255 255 / 0.84); max-width: 46ch; }
 
 /* ── contact ───────────────────────────────────────────── */
 .contact { background: var(--tint-blue); }
@@ -861,7 +932,7 @@ html[data-motion="reduce"] .depth-outer { display: none; }
 html[data-motion="reduce"] .depth-stack .depth-flat { display: block; }
 
 /* ── the magazine ──────────────────────────────────────── */
-.mag { background: var(--tint-violet); }
+.mag { position: relative; background: var(--tint-violet); overflow: hidden; }
 .mag-outer { position: relative; height: 240vh; }
 .mag-stage {
   position: sticky;
@@ -971,6 +1042,11 @@ html[data-motion="reduce"] .mag-card { position: static; transform: none !import
 @media (min-width: 900px) { .two-col { grid-template-columns: 43% 57%; gap: 48px; } }
 
 .rows-title { margin-block-start: 14px; font-size: clamp(28px, 3.8vw, 46px); }
+.rows-title em, .rail-title em, .split-title em, .chapters-title em, .mag-title em,
+.insights-title em, .contact-title em, .banner-title em, .depth-k em, .who-statement em {
+  font-style: normal; background: var(--ramp); -webkit-background-clip: text;
+  background-clip: text; color: transparent;
+}
 .rows { list-style: none; margin: 36px 0 0; padding: 0; }
 .rows li { border-block-start: 1px solid var(--hairline); }
 .rows li:last-child { border-block-end: 1px solid var(--hairline); }

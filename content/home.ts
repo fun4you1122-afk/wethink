@@ -11,7 +11,7 @@ export const HOME = {
   },
 
   work: {
-    title: { en: 'Work you can look up', ar: 'أعمال يمكنك التحقّق منها' } satisfies L,
+    title: { en: 'Work you can <em>look up</em>', ar: 'أعمال <em>يمكنك التحقّق</em> منها' } satisfies L,
     note: {
       en: 'Named clients, named venues, and the systems still running behind them.',
       ar: 'عملاء بأسمائهم، وأماكن بأسمائها، وأنظمة ما زالت تعمل خلفها.',
@@ -50,7 +50,7 @@ export const HOME = {
   },
 
   services: {
-    title: { en: 'Five lines of work', ar: 'خمسة خطوط عمل' } satisfies L,
+    title: { en: 'Five lines of <em>work</em>', ar: '<em>خمسة</em> خطوط عمل' } satisfies L,
     note: {
       en: 'One team covers all five, which is why they fit together rather than merely coexist.',
       ar: 'فريق واحد يغطّيها جميعاً، ولهذا تتكامل بدل أن تتجاور فحسب.',
@@ -58,7 +58,7 @@ export const HOME = {
   },
 
   think: {
-    title: { en: 'How we think', ar: 'كيف نفكّر' } satisfies L,
+    title: { en: 'How we <em>think</em>', ar: 'كيف <em>نفكّر</em>' } satisfies L,
     panels: [
       {
         k: { en: 'Think', ar: 'فكّر' },
@@ -92,7 +92,7 @@ export const HOME = {
   },
 
   chapters: {
-    title: { en: 'In the room', ar: 'داخل العمل' } satisfies L,
+    title: { en: 'In the <em>room</em>', ar: '<em>داخل</em> العمل' } satisfies L,
     items: [
       {
         slot: 'E1',
@@ -130,7 +130,7 @@ export const HOME = {
   },
 
   magazine: {
-    title: { en: 'Where you will find us', ar: 'أين تجدنا' } satisfies L,
+    title: { en: 'Where you will <em>find us</em>', ar: 'أين <em>تجدنا</em>' } satisfies L,
     note: {
       en: 'Official events, launches and the days the work meets the public.',
       ar: 'فعاليات رسمية وإطلاقات وأيام يلتقي فيها العمل بالجمهور.',
@@ -138,11 +138,11 @@ export const HOME = {
   },
 
   insights: {
-    title: { en: 'Latest thinking', ar: 'أحدث الرؤى' } satisfies L,
+    title: { en: 'Latest <em>thinking</em>', ar: 'أحدث <em>الرؤى</em>' } satisfies L,
   },
 
   contact: {
-    title: { en: 'Talk to us', ar: 'تحدّث إلينا' } satisfies L,
+    title: { en: 'Talk to <em>us</em>', ar: '<em>تحدّث</em> إلينا' } satisfies L,
     note: {
       en: 'Tell us what you are trying to do. We answer within one working day.',
       ar: 'أخبرنا بما تريد إنجازه. نردّ خلال يوم عمل واحد.',

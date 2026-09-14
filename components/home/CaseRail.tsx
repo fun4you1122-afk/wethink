@@ -1,3 +1,4 @@
+import Rich from '@/components/kit/Rich'
 import Image from 'next/image'
 import Link from 'next/link'
 import Reveal from '@/components/motion/Reveal'
@@ -11,10 +12,11 @@ import { href, type Lang } from '@/lib/i18n'
 export default function CaseRail({ lang }: { lang: Lang }) {
   return (
     <section className="section-y rail-sec">
-      <div className="container-w rail-head">
+      <span className="bloom bloom-warm" aria-hidden="true" />
+      <div className="container-w rail-head on-bloom">
         <div>
           <p className="eyebrow">{UI.eyebrow.featuredWork[lang]}</p>
-          <h2 className="rail-title">{HOME.work.title[lang]}</h2>
+          <h2 className="rail-title"><Rich text={HOME.work.title[lang]} /></h2>
         </div>
         <p className="lead muted rail-note">{HOME.work.note[lang]}</p>
       </div>

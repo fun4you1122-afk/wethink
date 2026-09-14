@@ -1,3 +1,4 @@
+import Rich from '@/components/kit/Rich'
 import Link from 'next/link'
 import Button from './Button'
 import MediaSlot from './MediaSlot'
@@ -36,7 +37,7 @@ export function PageBanner({
         <div className="banner-grid">
           <div>
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-            <h1 className="banner-title">{title}</h1>
+            <h1 className="banner-title"><Rich text={title} /></h1>
           </div>
           {intro && <p className="lead banner-intro">{intro}</p>}
         </div>
@@ -90,7 +91,7 @@ export function NumberedRows({
     <section className="section-y rows-sec">
       <div className="container-w">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        {title && <h2 className="rows-title">{title}</h2>}
+        {title && <h2 className="rows-title"><Rich text={title} /></h2>}
         <ol className="rows">
           {items.map((item, i) => {
             const n = String(i + 1).padStart(2, '0')

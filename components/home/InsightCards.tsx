@@ -1,3 +1,4 @@
+import Rich from '@/components/kit/Rich'
 import Link from 'next/link'
 import Image from 'next/image'
 import Button from '@/components/kit/Button'
@@ -19,7 +20,7 @@ export default function InsightCards({ lang }: { lang: Lang }) {
         <div className="insights-head">
           <div>
             <p className="eyebrow">{UI.eyebrow.latestThinking[lang]}</p>
-            <h2 className="insights-title">{HOME.insights.title[lang]}</h2>
+            <h2 className="insights-title"><Rich text={HOME.insights.title[lang]} /></h2>
           </div>
           <Button href={href('/blog', lang)} variant="arrow">
             {UI.allInsights[lang]}

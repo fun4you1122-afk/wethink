@@ -8,7 +8,8 @@ import { href, type Lang } from '@/lib/i18n'
 export default function WhoWeAre({ lang }: { lang: Lang }) {
   return (
     <section className="section-y who">
-      <div className="container-w who-grid">
+      <span className="bloom bloom-warm" aria-hidden="true" />
+      <div className="container-w who-grid on-bloom">
         <Reveal className="who-copy">
           <p className="eyebrow">{UI.eyebrow.whoWeAre[lang]}</p>
           <h2 className="who-statement">{HOME.whoWeAre.statement[lang]}</h2>

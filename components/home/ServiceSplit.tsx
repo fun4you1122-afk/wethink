@@ -1,5 +1,6 @@
 'use client'
 
+import Rich from '@/components/kit/Rich'
 import { useState } from 'react'
 import Link from 'next/link'
 import MediaSlot from '@/components/kit/MediaSlot'
@@ -25,7 +26,7 @@ export default function ServiceSplit({ lang }: { lang: Lang }) {
         <div className="split-head">
           <div>
             <p className="eyebrow">{UI.eyebrow.whatWeDo[lang]}</p>
-            <h2 className="split-title">{HOME.services.title[lang]}</h2>
+            <h2 className="split-title"><Rich text={HOME.services.title[lang]} /></h2>
           </div>
           <p className="lead muted split-note">{HOME.services.note[lang]}</p>
         </div>

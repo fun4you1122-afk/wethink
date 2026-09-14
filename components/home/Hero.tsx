@@ -19,7 +19,8 @@ import { href, type Lang } from '@/lib/i18n'
 export default function Hero({ lang }: { lang: Lang }) {
   return (
     <section className="hero">
-      <div className="container-w">
+      <span className="bloom" aria-hidden="true" />
+      <div className="container-w on-bloom">
         <p className="hero-eyebrow eyebrow">{COMPANY.slogan[lang]}</p>
         <h1 className="hero-title">
           {lang === 'ar' ? (
@@ -51,7 +52,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <div className="container-w">
+      <div className="container-w on-bloom">
         <Reveal className="hero-frame" y={18}>
           <AnnouncementPill lang={lang} />
           <MediaSlot id="P0" lang={lang} ratio="16/9" sizes="(min-width:1200px) 1136px, 100vw" priority />

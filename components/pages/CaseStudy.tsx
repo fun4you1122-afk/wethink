@@ -4,7 +4,7 @@ import { WORK } from '@/content/work'
 import { SERVICES, serviceShort } from '@/content/services'
 import { HOME } from '@/content/home'
 import { UI } from '@/content/ui'
-import type { Lang } from '@/lib/i18n'
+import { plain, type Lang } from '@/lib/i18n'
 
 export default function CaseStudy({ lang, slug }: { lang: Lang; slug: string }) {
   const c = WORK.find((w) => w.slug === slug)
@@ -80,7 +80,7 @@ export default function CaseStudy({ lang, slug }: { lang: Lang; slug: string }) 
         />
       )}
 
-      <EnquiryStrip lang={lang} title={HOME.contact.title[lang]} note={HOME.contact.note[lang]} />
+      <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
     </>
   )
 }

@@ -1,11 +1,12 @@
 'use client'
 
+import Rich from '@/components/kit/Rich'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { HOME } from '@/content/home'
 import { UI } from '@/content/ui'
-import { toArabicDigits, type Lang } from '@/lib/i18n'
+import { plain, toArabicDigits, type Lang } from '@/lib/i18n'
 
 /**
  * The belief, felt rather than read.
@@ -83,12 +84,12 @@ export default function DepthChapter({ lang }: { lang: Lang }) {
   }
 
   return (
-    <section aria-label={HOME.think.title[lang]}>
+    <section aria-label={plain(HOME.think.title[lang])}>
       {/* the stack: phones, and anyone who asked for less motion */}
       <div className="depth-stack">
         <div className="container-w">
           <p className="eyebrow">{UI.eyebrow.howWeThink[lang]}</p>
-          <h2 className="depth-title">{HOME.think.title[lang]}</h2>
+          <h2 className="depth-title"><Rich text={HOME.think.title[lang]} /></h2>
         </div>
         {items.map((_, i) => (
           <div className="depth-flat" key={i} style={{ background: TINTS[i] }}>

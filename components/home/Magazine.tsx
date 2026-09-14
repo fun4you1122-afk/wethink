@@ -1,12 +1,13 @@
 'use client'
 
+import Rich from '@/components/kit/Rich'
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { MAGAZINE } from '@/content/media'
 import { eventById } from '@/content/events'
 import { HOME } from '@/content/home'
 import { UI } from '@/content/ui'
-import type { Lang } from '@/lib/i18n'
+import { plain, type Lang } from '@/lib/i18n'
 
 /**
  * The magazine.
@@ -137,12 +138,12 @@ export default function Magazine({ lang }: { lang: Lang }) {
   }, [scatter, ring, arc])
 
   return (
-    <section className="mag" aria-label={HOME.magazine.title[lang]}>
+    <section className="mag" aria-label={plain(HOME.magazine.title[lang])}>
       <div className="mag-outer" ref={outer}>
         <div className="mag-stage">
           <div className="container-w mag-head">
             <p className="eyebrow">{UI.eyebrow.whereYouFindUs[lang]}</p>
-            <h2 className="mag-title">{HOME.magazine.title[lang]}</h2>
+            <h2 className="mag-title"><Rich text={HOME.magazine.title[lang]} /></h2>
             <p className="muted mag-note">{HOME.magazine.note[lang]}</p>
           </div>
 

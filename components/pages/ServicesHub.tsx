@@ -2,7 +2,7 @@ import { PageBanner, NumberedRows, EnquiryStrip } from '@/components/kit/blocks'
 import { SERVICES, serviceTitle, serviceSummary } from '@/content/services'
 import { HOME } from '@/content/home'
 import { UI } from '@/content/ui'
-import type { Lang } from '@/lib/i18n'
+import { plain, type Lang } from '@/lib/i18n'
 
 export default function ServicesHub({ lang }: { lang: Lang }) {
   return (
@@ -23,7 +23,7 @@ export default function ServicesHub({ lang }: { lang: Lang }) {
       />
       <EnquiryStrip
         lang={lang}
-        title={HOME.contact.title[lang]}
+        title={plain(HOME.contact.title[lang])}
         note={HOME.contact.note[lang]}
       />
     </>

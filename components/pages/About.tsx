@@ -5,7 +5,7 @@ import { COMPANY, CREDENTIALS, POSITIONING, TEAM } from '@/content/company'
 import { HOME } from '@/content/home'
 import { UI } from '@/content/ui'
 import { EVENTS } from '@/content/events'
-import type { Lang } from '@/lib/i18n'
+import { plain, type Lang } from '@/lib/i18n'
 
 const VALUES: Record<Lang, string[]> = {
   en: ['Practical innovation', 'Clear thinking', 'Real value', 'Trust', 'Quality', 'Responsibility'],
@@ -73,7 +73,7 @@ export default function About({ lang }: { lang: Lang }) {
         />
       )}
 
-      <EnquiryStrip lang={lang} title={HOME.contact.title[lang]} note={HOME.contact.note[lang]} />
+      <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
     </>
   )
 }

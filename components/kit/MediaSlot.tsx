@@ -36,7 +36,10 @@ export default function MediaSlot({
   const style = { aspectRatio: r.replace('/', ' / ') }
   const box = `slot ${rounded ? 'slot-round' : ''} ${className}`.trim()
 
-  if (!s?.src) {
+  /* a film that has a poster shows the poster until the film arrives */
+  const src = s?.src ?? s?.poster
+
+  if (!src) {
     return (
       <div className={`${box} slot-empty`} style={style} data-slot={id}>
         <WMark size={40} />
@@ -51,8 +54,8 @@ export default function MediaSlot({
   return (
     <div className={box} style={style} data-slot={id}>
       <Image
-        src={s.src}
-        alt={s.alt ? s.alt[lang] : ''}
+        src={src}
+        alt={s?.alt ? s.alt[lang] : ''}
         fill
         sizes={sizes}
         priority={priority}

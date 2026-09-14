@@ -2,7 +2,7 @@ import { PageBanner, EnquiryStrip } from '@/components/kit/blocks'
 import InsightCards from '@/components/home/InsightCards'
 import { HOME } from '@/content/home'
 import { UI } from '@/content/ui'
-import type { Lang } from '@/lib/i18n'
+import { plain, type Lang } from '@/lib/i18n'
 
 export default function Insights({ lang }: { lang: Lang }) {
   return (
@@ -18,7 +18,7 @@ export default function Insights({ lang }: { lang: Lang }) {
         }
       />
       <InsightCards lang={lang} />
-      <EnquiryStrip lang={lang} title={HOME.contact.title[lang]} note={HOME.contact.note[lang]} />
+      <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
     </>
   )
 }

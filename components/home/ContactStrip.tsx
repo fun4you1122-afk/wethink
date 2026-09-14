@@ -1,3 +1,4 @@
+import Rich from '@/components/kit/Rich'
 import EnquiryForm from '@/components/site/EnquiryForm'
 import { COMPANY } from '@/content/company'
 import { HOME } from '@/content/home'
@@ -32,7 +33,7 @@ export default function ContactStrip({ lang }: { lang: Lang }) {
     <section className="section-y contact" id="contact">
       <div className="container-w contact-grid">
         <div>
-          <h2 className="contact-title">{HOME.contact.title[lang]}</h2>
+          <h2 className="contact-title"><Rich text={HOME.contact.title[lang]} /></h2>
           <p className="lead muted contact-note">{HOME.contact.note[lang]}</p>
           <ul className="channels">
             {channels.map((c) => (

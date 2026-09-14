@@ -10,7 +10,7 @@ import {
 import { WORK } from '@/content/work'
 import { UI } from '@/content/ui'
 import { HOME } from '@/content/home'
-import type { Lang } from '@/lib/i18n'
+import { plain, type Lang } from '@/lib/i18n'
 
 export default function ServiceDetail({ lang, slug }: { lang: Lang; slug: string }) {
   const s = serviceBySlug(slug)
@@ -53,7 +53,7 @@ export default function ServiceDetail({ lang, slug }: { lang: Lang; slug: string
         />
       )}
 
-      <EnquiryStrip lang={lang} title={HOME.contact.title[lang]} note={HOME.contact.note[lang]} />
+      <EnquiryStrip lang={lang} title={plain(HOME.contact.title[lang])} note={HOME.contact.note[lang]} />
     </>
   )
 }

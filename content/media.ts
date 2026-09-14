@@ -38,6 +38,8 @@ export const MEDIA: Slot[] = [
     kind: 'film',
     ratio: '16/9',
     where: { en: 'Home, the hero', ar: 'الصفحة الرئيسية، الواجهة' },
+    poster: '/images/wethink/event.jpg',
+    interim: true,
     // 8 to 10s silent loop of the team at work and at events, 1.5 MB max
   },
   {
@@ -45,6 +47,8 @@ export const MEDIA: Slot[] = [
     kind: 'film',
     ratio: '16/9',
     where: { en: 'Home, the closing film', ar: 'الصفحة الرئيسية، الفيلم الختامي' },
+    poster: '/images/wethink/workshop.jpg',
+    interim: true,
     // 20 to 40s, sound on click, captions
   },
   {
