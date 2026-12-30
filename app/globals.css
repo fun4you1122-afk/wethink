@@ -596,3 +596,10 @@ p { text-wrap: pretty; }
 .presence-row { --drift: 0; scrollbar-width: none; }
 .presence-row::-webkit-scrollbar { display: none; }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) { .presence-row { --drift: 1; } }
+
+/* ---- The assistant's window: inside the screen and below the menu bar at every size ---- */
+.ai-window { right: 16px; bottom: 96px; width: min(340px, calc(100vw - 32px)); height: min(520px, calc(100vh - 184px)); height: min(520px, calc(100dvh - 184px)); }
+@media (min-width: 768px) { .ai-window { right: 24px; bottom: 160px; width: 380px; } }
+/* on a low screen it stands beside the round buttons, not above them */
+@media (min-width: 768px) and (max-height: 783px) { .ai-window { right: 88px; bottom: 24px; height: min(520px, calc(100dvh - 128px)); } }
+@media (min-width: 500px) and (max-height: 480px) { .ai-window { right: 84px; bottom: 10px; height: calc(100dvh - 100px); } }

@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><style>*{margin:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}body{background:var(--b,linear-gradient(120deg,#fff,#F6F2FD));position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%}#room{position:absolute}#op{position:absolute}</style>
+<canvas id=c></canvas><div id=room></div><div id=op></div>
+<script type=module>
+import {createStage} from '../work/js/stage.js';
+const q=new URLSearchParams(location.search),W=innerWidth,H=innerHeight,r=document.getElementById('room'),op=document.getElementById('op');
+const box=(q.get('room')||'').split(',').map(Number); // cx,cy,w,h from the middle, y up
+Object.assign(r.style,{width:box[2]+'px',height:box[3]+'px',left:(W/2+box[0]-box[2]/2)+'px',top:(H/2-box[1]-box[3]/2)+'px'});
+if(q.get('show'))r.style.outline='1px dashed #f0a';
+const T=Math.min(.64*W,.42*H);Object.assign(op.style,{width:T+'px',height:T*3.866+'px',left:(W/2-T/2)+'px',top:(H/2-T*3.866/2)+'px'});
+let ok;const ready=new Promise(f=>ok=f);
+const s=window.s=createStage({canvas:document.getElementById('c'),room:r,opener:op,kind:q.get('k')||'wide',noFilm:q.get('film')!=='1',onReady:()=>ok(),onLost:()=>console.log('LOST')});
+if(!s)console.log('NO STAGE');
+await ready;window.ok=true;
+window.go=(opening=true)=>s.open(opening);window.run=(sec,scroll=0,fps=30)=>{for(let i=0;i<Math.round(sec*fps);i++)s.frame(1/fps,scroll);return s.opening()};
+</script>

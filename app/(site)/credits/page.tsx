@@ -59,6 +59,19 @@ export default function CreditsPage() {
           </li>
         ))}
       </ul>
+
+      <p className="mt-10 text-sm leading-relaxed text-gray-600">
+        The small icons on the KidiVerse screen of our home page are{' '}
+        <a
+          href="https://github.com/microsoft/fluentui-emoji"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-violet-700 no-underline hover:underline"
+        >
+          Fluent Emoji
+        </a>{' '}
+        by Microsoft, used under the MIT licence.
+      </p>
     </div>
   )
 }
