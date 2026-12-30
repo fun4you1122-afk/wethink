@@ -13,7 +13,6 @@ export interface Gallery4Item {
   id: string;
   title: string;
   description: string;
-  href: string;
   image: string;
 }
 
@@ -99,9 +98,8 @@ const Gallery4 = ({
                 key={item.id}
                 className="pl-4 md:basis-1/2 lg:basis-1/3"
               >
-                <a
-                  href={item.href}
-                  className="group block overflow-hidden rounded-2xl border border-violet-500/20 bg-white transition-all duration-300 hover:border-violet-500/50 hover:shadow-lg hover:shadow-violet-900/10"
+                <div
+                  className="group h-full overflow-hidden rounded-2xl border border-violet-500/20 bg-white transition-all duration-300 hover:border-violet-500/50 hover:shadow-lg hover:shadow-violet-900/10"
                 >
                   {/* Image */}
                   <div className="relative aspect-[3/2] overflow-hidden">
@@ -117,24 +115,19 @@ const Gallery4 = ({
                   {/* Content */}
                   <div className="p-6">
                     <h3
-                      className="mb-2 text-lg font-bold transition-colors duration-200 group-hover:text-violet-400"
+                      className="mb-2 text-lg font-bold"
                       style={{ color: 'var(--text)' }}
                     >
                       {item.title}
                     </h3>
                     <p
-                      className="text-sm leading-relaxed line-clamp-3"
+                      className="text-sm leading-relaxed"
                       style={{ color: 'var(--text-muted)' }}
                     >
                       {item.description}
                     </p>
-
-                    <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-violet-400 group-hover:text-violet-300 transition-colors">
-                      <span>View Case Study</span>
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                    </div>
                   </div>
-                </a>
+                </div>
               </CarouselItem>
             ))}
           </CarouselContent>

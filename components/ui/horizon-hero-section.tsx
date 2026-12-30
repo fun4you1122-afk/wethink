@@ -21,7 +21,7 @@ const SECTIONS = [
   },
   {
     title: "DELIVER",
-    line1: "5,000+ projects. 1,000+ clients.",
+    line1: "Building in Abu Dhabi since 2019.",
     line2: "Your digital future starts here.",
   },
 ]

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import Projects from '@/components/Projects'
 import CaseStudies from '@/components/CaseStudies'
-import VideoSection from '@/components/VideoSection'
 
 const TransformationSplit = dynamic(() => import('@/components/TransformationSplit'))
 
@@ -24,7 +23,6 @@ export default function WorkPage() {
       <Projects />
       <CaseStudies />
       <TransformationSplit />
-      <VideoSection />
     </div>
   )
 }

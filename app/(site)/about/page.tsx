@@ -11,7 +11,7 @@ const LogoAssembly = dynamic(() => import('@/components/LogoAssembly'))
 export const metadata: Metadata = {
   title: 'About | WeThink',
   description:
-    'The story of WeThink — an Abu Dhabi IT consultancy founded in 2019, our community presence, and what we are building next.',
+    'The story of WeThink — an Abu Dhabi IT consultancy founded in 2019, and what we are building next.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About | WeThink',
