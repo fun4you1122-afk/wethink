@@ -20,7 +20,7 @@ At WeThink, we have seen first-hand that the companies who lead digital transfor
 
 The most successful transformations we have been part of began not with a technology decision, but with a clear-eyed assessment of business outcomes. What does winning look like in three years? Which customer journeys need to be reimagined? Where is the organisation losing time, money, or talent to manual processes? These questions, answered honestly, become the compass for every technology decision that follows.`,
     color: 'from-violet-600 to-purple-700',
-    accent: '#A78BFA',
+    accent: '#6D28D9',
   },
   {
     category: 'Cybersecurity',
@@ -37,7 +37,7 @@ Regulatory compliance — including UAE's National Cybersecurity Strategy requir
 
 The threat landscape is evolving faster than most organisations can track. AI-assisted attacks can now craft convincing spear-phishing emails in seconds, automate vulnerability scanning, and adapt in real time to defensive responses. Meeting this threat requires equally intelligent defences — automated detection, AI-assisted triage, and security orchestration that can respond at machine speed.`,
     color: 'from-rose-600 to-violet-700',
-    accent: '#F9A8D4',
+    accent: '#BE185D',
   },
   {
     category: 'Cloud Strategy',
@@ -54,7 +54,7 @@ Equally important is the operating model transformation that must accompany clou
 
 One dimension often underestimated is the cultural shift required. Cloud is not simply a new place to run old workloads. It is a fundamentally different way of building, deploying, and operating technology — one that rewards experimentation, punishes over-provisioning, and demands continuous optimisation. Organisations that invest in building cloud-native engineering cultures alongside their technical migrations consistently see better outcomes.`,
     color: 'from-sky-600 to-violet-700',
-    accent: '#7DD3FC',
+    accent: '#0369A1',
   },
 ]
 
@@ -186,7 +186,7 @@ function BlogCard({ post, index, onOpen }: { post: typeof posts[0]; index: numbe
         </div>
 
         {/* Title */}
-        <h3 className="text-xl font-bold mb-3 group-hover:text-violet-400 transition-colors leading-snug" style={{ color: 'var(--text)' }}>
+        <h3 className="text-xl font-bold mb-3 group-hover:text-violet-700 transition-colors leading-snug" style={{ color: 'var(--text)' }}>
           {post.title}
         </h3>
 
@@ -197,13 +197,13 @@ function BlogCard({ post, index, onOpen }: { post: typeof posts[0]; index: numbe
 
         {/* Collapsed body preview */}
         <div className="overflow-hidden max-h-0 group-hover:max-h-40 transition-all duration-500 ease-in-out">
-          <p className="text-text-muted/70 text-xs leading-relaxed border-t border-violet-500/10 pt-4 line-clamp-5">
+          <p className="text-text-muted text-xs leading-relaxed border-t border-violet-500/10 pt-4 line-clamp-5">
             {post.body.split('\n\n')[0]}
           </p>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center gap-2 mt-5 text-sm font-semibold group-hover:text-violet-300 text-violet-400 transition-colors">
+        <div className="flex items-center gap-2 mt-5 text-sm font-semibold group-hover:text-violet-900 text-violet-700 transition-colors">
           <span>Read Article</span>
           <motion.svg
             width="16" height="16" viewBox="0 0 16 16" fill="none"
@@ -227,7 +227,7 @@ export default function Blog() {
   return (
     <section id="blog" className="section-padding relative overflow-hidden">
       <div className="absolute inset-0" style={{ background: 'var(--bg)' }} />
-      <div className="orb w-[400px] h-[400px] bg-violet-900 opacity-15 top-0 left-[-100px] pointer-events-none" />
+      <div className="orb w-[400px] h-[400px] bg-violet-400 opacity-15 top-0 left-[-100px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">
         {/* Header */}

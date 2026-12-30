@@ -20,7 +20,7 @@ export default function AppComingSoon() {
   return (
     <section className="section-padding relative overflow-hidden" style={{ background: 'var(--bg)' }}>
       {/* Orbs */}
-      <div className="orb w-[500px] h-[500px] bg-violet-900 opacity-20 top-0 left-[-150px] pointer-events-none" />
+      <div className="orb w-[500px] h-[500px] bg-violet-400 opacity-20 top-0 left-[-150px] pointer-events-none" />
       <div className="orb w-[400px] h-[400px] opacity-15 bottom-0 right-[-100px] pointer-events-none"
         style={{ background: 'radial-gradient(circle, #00C9A7 0%, transparent 70%)' }} />
 
@@ -75,7 +75,7 @@ export default function AppComingSoon() {
           >
             {['AI Chat', 'Live Analytics', 'Portfolio', 'Instant Consultation', 'Direct Contact'].map(f => (
               <span key={f} className="px-3 py-1.5 rounded-full text-xs font-semibold"
-                style={{ background: 'rgba(124,58,237,0.12)', border: '1px solid rgba(124,58,237,0.25)', color: '#A78BFA' }}>
+                style={{ background: 'rgba(124,58,237,0.12)', border: '1px solid rgba(124,58,237,0.25)', color: '#6D28D9' }}>
                 {f}
               </span>
             ))}
@@ -110,7 +110,7 @@ export default function AppComingSoon() {
                 <div className="relative rounded-[2.2rem] overflow-hidden"
                   style={{
                     border: '3px solid rgba(124,58,237,0.35)',
-                    boxShadow: '0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05), inset 0 1px 0 rgba(255,255,255,0.1)',
+                    boxShadow: '0 8px 28px rgba(76,29,149,0.26), inset 0 1px 0 rgba(255,255,255,0.1)',
                     background: '#0a0014',
                   }}>
                   {/* Notch */}
@@ -124,7 +124,7 @@ export default function AppComingSoon() {
                     style={{ width: '100%', display: 'block', aspectRatio: '9/19.5', objectFit: 'cover' }}
                   />
                 </div>
-                <p className="text-center mt-2 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-center mt-3 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                   {screen.label}
                 </p>
               </motion.div>

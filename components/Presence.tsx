@@ -231,7 +231,7 @@ export default function Presence() {
 
   return (
     <section id="presence" className="section-padding relative overflow-hidden" style={{ background: 'var(--bg)' }}>
-      <div className="orb w-[450px] h-[450px] bg-violet-900/20 opacity-25 top-[-80px] left-[-180px] pointer-events-none" />
+      <div className="orb w-[450px] h-[450px] bg-violet-400/20 opacity-25 top-[-80px] left-[-180px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">
         <div ref={headingRef} className="text-center mb-14 md:mb-24">

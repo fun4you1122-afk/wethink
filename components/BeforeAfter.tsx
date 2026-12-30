@@ -97,7 +97,7 @@ export default function BeforeAfter() {
                 key={String(val)}
                 onClick={() => setIsAfter(val)}
                 className="relative px-6 py-2.5 rounded-full text-sm font-bold"
-                style={{ color: isAfter === val ? '#fff' : 'var(--text-muted)' }}
+                style={{ color: isAfter === val ? '#fff' : 'var(--text)' }}
               >
                 {isAfter === val && (
                   <motion.div
@@ -106,7 +106,7 @@ export default function BeforeAfter() {
                     style={{
                       background: val
                         ? 'linear-gradient(135deg, #7C3AED, #5B21B6)'
-                        : '#EF4444',
+                        : '#DC2626',
                     }}
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   />
@@ -129,7 +129,7 @@ export default function BeforeAfter() {
               transition={{ duration: 0.55, delay: 0.35 + i * 0.07 }}
               className="glass-card rounded-2xl p-5 relative overflow-hidden"
             >
-              <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-3">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-text-muted mb-3">
                 {item.label}
               </div>
 
@@ -147,7 +147,7 @@ export default function BeforeAfter() {
                   >
                     {isAfter ? item.after.value : item.before.value}
                   </div>
-                  <div className="text-xs text-violet-300/70 leading-relaxed">
+                  <div className="text-xs text-text-muted leading-relaxed">
                     {isAfter ? item.after.sub : item.before.sub}
                   </div>
                 </motion.div>

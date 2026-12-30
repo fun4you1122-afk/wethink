@@ -13,6 +13,7 @@ const datasets = [
     rows: '2,847 rows · 18 months',
     description: 'Monthly revenue, pipeline, and conversion metrics across the Gulf region.',
     accent: '#A78BFA',
+    ink: '#6D28D9',
     gradient: 'from-violet-500 to-purple-600',
   },
   {
@@ -22,6 +23,7 @@ const datasets = [
     rows: '412 employees',
     description: 'Headcount, turnover, department breakdown, and tenure analysis.',
     accent: '#34D399',
+    ink: '#047857',
     gradient: 'from-emerald-500 to-violet-600',
   },
   {
@@ -31,6 +33,7 @@ const datasets = [
     rows: '90 days · 5 channels',
     description: 'Sessions, conversions, source breakdown, and user behaviour patterns.',
     accent: '#38BDF8',
+    ink: '#0369A1',
     gradient: 'from-sky-500 to-blue-600',
   },
 ]
@@ -140,7 +143,7 @@ function MiniBarChart({ data, color }: { data: { label: string; value: number; s
     <div className="flex items-end gap-1.5 h-28 w-full pt-2">
       {data.map((d, i) => (
         <div key={d.label} className="flex-1 flex flex-col items-center gap-1">
-          <span className="text-[9px] text-violet-300/60 leading-none">{d.sub}</span>
+          <span className="text-[9px] text-text-muted leading-none">{d.sub}</span>
           <div className="w-full flex flex-col justify-end" style={{ height: '72px' }}>
             <motion.div
               initial={{ height: 0 }}
@@ -150,7 +153,7 @@ function MiniBarChart({ data, color }: { data: { label: string; value: number; s
               style={{ background: `linear-gradient(to top, ${color}99, ${color})` }}
             />
           </div>
-          <span className="text-[9px] text-violet-300/50 leading-none">{d.label}</span>
+          <span className="text-[9px] text-text-muted leading-none">{d.label}</span>
         </div>
       ))}
     </div>
@@ -191,8 +194,8 @@ export default function AnalyticsDemo() {
   return (
     <section id="ai-demo" className="section-padding relative overflow-hidden">
       <div className="absolute inset-0" style={{ background: 'var(--bg)' }} />
-      <div className="orb w-[500px] h-[500px] bg-violet-900 opacity-20 top-[-100px] right-[-150px] pointer-events-none" />
-      <div className="orb w-[400px] h-[400px] bg-sky-900 opacity-15 bottom-[-100px] left-[-100px] pointer-events-none" />
+      <div className="orb w-[500px] h-[500px] bg-violet-400 opacity-20 top-[-100px] right-[-150px] pointer-events-none" />
+      <div className="orb w-[400px] h-[400px] bg-sky-300 opacity-15 bottom-[-100px] left-[-100px] pointer-events-none" />
       <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">
@@ -272,7 +275,7 @@ export default function AnalyticsDemo() {
                       <Icon size={18} />
                     </div>
                     <h4 className="font-bold text-sm mb-0.5" style={{ color: 'var(--text)' }}>{ds.name}</h4>
-                    <p className="text-[10px] font-medium mb-2" style={{ color: ds.accent }}>{ds.rows}</p>
+                    <p className="text-[10px] font-medium mb-2" style={{ color: ds.ink }}>{ds.rows}</p>
                     <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>{ds.description}</p>
                     {isSelected && (
                       <motion.div
@@ -313,7 +316,7 @@ export default function AnalyticsDemo() {
                       className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-violet-200 hover:border-violet-400 hover:bg-violet-500/15 transition-all duration-200 font-medium"
                       style={{ color: 'var(--text-muted)' }}
                     >
-                      <ChevronRight size={10} className="text-violet-400" />
+                      <ChevronRight size={10} className="text-violet-600" />
                       {s}
                     </button>
                   ))}
@@ -437,7 +440,7 @@ export default function AnalyticsDemo() {
 
                   {/* Chart */}
                   <div className="rounded-xl p-4 border border-violet-500/20" style={{ background: 'var(--surface)' }}>
-                    <p className="text-[11px] font-semibold text-violet-300/60 mb-3 uppercase tracking-wider">
+                    <p className="text-[11px] font-semibold text-text-muted mb-3 uppercase tracking-wider">
                       {result.chartTitle}
                     </p>
                     <MiniBarChart data={result.chartData} color={activeDataset.accent} />
@@ -445,7 +448,7 @@ export default function AnalyticsDemo() {
 
                   {/* Findings */}
                   <div className="rounded-xl p-4 border-l-4" style={{ borderColor: activeDataset.accent, background: `${activeDataset.accent}08` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: activeDataset.accent }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: activeDataset.ink }}>
                       Key Findings
                     </p>
                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text)' }}>
@@ -475,13 +478,13 @@ export default function AnalyticsDemo() {
 
             <div className="relative p-8 md:p-10">
               <div className="max-w-xl">
-                <span className="text-[10px] font-semibold uppercase tracking-widest text-violet-200 mb-3 block">
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-violet-50 mb-3 block">
                   Coming Soon
                 </span>
                 <h3 className="text-2xl md:text-3xl font-black text-white mb-3">
                   Want this on your own data?
                 </h3>
-                <p className="text-violet-200 text-sm leading-relaxed mb-6">
+                <p className="text-violet-50 text-sm leading-relaxed mb-6">
                   WeThink AI Analytics connects to your existing data sources — ERP, CRM, spreadsheets, or databases —
                   and gives your team instant answers in plain language. Be first to know when we launch.
                 </p>
@@ -523,7 +526,7 @@ export default function AnalyticsDemo() {
                       </div>
                       <div>
                         <p className="font-bold text-sm">You&apos;re on the list!</p>
-                        <p className="text-violet-200 text-xs">We&apos;ll reach out as soon as the platform launches.</p>
+                        <p className="text-violet-50 text-xs">We&apos;ll reach out as soon as the platform launches.</p>
                       </div>
                     </motion.div>
                   )}

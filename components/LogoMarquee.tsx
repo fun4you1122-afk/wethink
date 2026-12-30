@@ -86,7 +86,7 @@ export default function LogoMarquee({
       {label && (
         <p
           className="mb-6 text-center text-[10.5px] font-semibold uppercase tracking-[0.2em]"
-          style={{ color: onDark ? 'rgba(255,255,255,0.45)' : '#9ca3af' }}
+          style={{ color: onDark ? 'rgba(255,255,255,0.45)' : 'var(--text-muted)' }}
         >
           {label}
         </p>

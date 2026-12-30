@@ -9,7 +9,7 @@ const PHASES = [
     label: 'The Beginning',
     title: 'Every great product starts with a blank canvas.',
     desc: 'Your idea is the seed. Before any line of code, there is a moment of pure possibility.',
-    color: '#7C3AED',
+    color: '#6D28D9',
     glow: 'rgba(167,139,250,0.34)',
   },
   {
@@ -17,7 +17,7 @@ const PHASES = [
     label: 'Your Vision',
     title: 'You bring the spark. We listen closely.',
     desc: 'We dive deep into your goals, your users, and your market to understand exactly what to build.',
-    color: '#4F46E5',
+    color: '#4338CA',
     glow: 'rgba(129,140,248,0.34)',
   },
   {
@@ -25,7 +25,7 @@ const PHASES = [
     label: 'WeThink Builds',
     title: 'Our engineers turn your vision into reality.',
     desc: 'From architecture to design to deployment — every function crafted with precision for your users.',
-    color: '#0369A1',
+    color: '#075985',
     glow: 'rgba(56,189,248,0.30)',
   },
   {
@@ -33,7 +33,7 @@ const PHASES = [
     label: 'Your Success',
     title: 'Watch your audience and revenue grow.',
     desc: "A product built right doesn't just launch — it scales. Real users, real growth, real impact.",
-    color: '#047857',
+    color: '#065F46',
     glow: 'rgba(52,211,153,0.30)',
   },
 ]

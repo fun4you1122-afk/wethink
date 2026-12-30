@@ -209,7 +209,7 @@ export default function AiChat() {
                   <p className="text-white font-bold text-sm">WeThink AI</p>
                   <div className="flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <p className="text-violet-200 text-[10px]">Online · Demo mode</p>
+                    <p className="text-violet-50 text-[10px]">Online · Demo mode</p>
                   </div>
                 </div>
               </div>
@@ -328,7 +328,7 @@ export default function AiChat() {
                   className="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all disabled:opacity-30"
                   style={{ background: input.trim() && !typing ? '#7C3AED' : 'rgba(124,58,237,0.15)' }}
                 >
-                  <Send size={13} className={input.trim() && !typing ? 'text-white' : 'text-violet-400'} />
+                  <Send size={13} className={input.trim() && !typing ? 'text-white' : 'text-violet-600'} />
                 </button>
               </div>
               <p className="text-[10px] text-center mt-1.5" style={{ color: 'var(--text-muted)' }}>

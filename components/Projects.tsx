@@ -10,7 +10,7 @@ const projects = [
     category: 'Digital Transformation',
     desc: 'Three connected digital experiences for the Embassy’s two-day national cultural festival: the public invitation, a VIP invitation for the Opening Ceremony with registration wired into the Embassy’s own systems, and a live three-stage programme reached from QR codes at the venue.',
     tags: ['Next.js', 'Live Programme', 'Wallet Passes'],
-    accent: '#037A8A',
+    accent: '#67D5DF',
     image: '/projects/marhaba/invitation-desktop.jpg',
     stat: 'Live',
     statLabel: 'open it on your phone',
@@ -22,7 +22,7 @@ const projects = [
     category: 'Custom Software',
     desc: 'Took a first-time founder from wireframes to a working payments app: onboarding and KYC flows, wallet top-ups, and a merchant checkout — ready for their pre-launch pilot.',
     tags: ['React Native', 'Node.js', 'KYC Flows'],
-    accent: '#A78BFA',
+    accent: '#C4B5FD',
     image: '/projects/nexa-pay.jpg',
     stat: '8 wks',
     statLabel: 'idea to pilot',
@@ -33,7 +33,7 @@ const projects = [
     category: 'Cloud Services',
     desc: 'Designed and built a real-time shipment tracking dashboard with fleet API integrations and automated customer notifications, hosted on a cost-optimised AWS stack.',
     tags: ['AWS', 'Realtime APIs', 'Dashboards'],
-    accent: '#FB923C',
+    accent: '#FDBA74',
     image: '/projects/cargoflow.jpg',
     stat: '40%',
     statLabel: 'less manual dispatch work',
@@ -44,7 +44,7 @@ const projects = [
     category: 'Digital Transformation',
     desc: 'Full digital launch for a new skincare label: brand identity, e-commerce store, payment and delivery integrations, and analytics to steer the first campaigns.',
     tags: ['E-commerce', 'Brand Identity', 'Analytics'],
-    accent: '#C084FC',
+    accent: '#D8B4FE',
     image: '/projects/lumora.jpg',
     stat: '3×',
     statLabel: 'launch-month return on ad spend',
@@ -55,7 +55,7 @@ const projects = [
     category: 'Custom Software',
     desc: 'Scoped and shipped a lean wellness-tracking MVP with wearable sync, streak-based habit loops, and a coach dashboard — built to validate the concept before seed fundraising.',
     tags: ['Flutter', 'Firebase', 'Wearable Sync'],
-    accent: '#34D399',
+    accent: '#6EE7B7',
     image: '/projects/pulse-loop.jpg',
     stat: '12 wks',
     statLabel: 'to app-store beta',
@@ -66,7 +66,7 @@ const projects = [
     category: 'Data Analytics',
     desc: 'Arabic-first property listing platform with full RTL design, map-based search, and a lead-scoring dashboard that tells agents which enquiries to call first.',
     tags: ['Next.js', 'Arabic RTL', 'Lead Scoring'],
-    accent: '#38BDF8',
+    accent: '#BAE6FD',
     image: '/projects/masakin.jpg',
     stat: '2.5K',
     statLabel: 'monthly qualified leads',
@@ -77,7 +77,7 @@ const projects = [
     category: 'Cybersecurity',
     desc: 'Built the trust layer for a children\'s streaming platform: parental controls, screen-time limits, and a human-plus-automated content review pipeline.',
     tags: ['Parental Controls', 'Content Moderation', 'CDN'],
-    accent: '#F87171',
+    accent: '#FCA5A5',
     image: '/projects/kidiverse.jpg',
     stat: '100%',
     statLabel: 'curated-safe library',
@@ -99,7 +99,7 @@ function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`group relative overflow-hidden rounded-2xl ${featured ? 'min-h-[420px] h-full' : 'min-h-[280px] flex-1'}`}
+      className={`group relative overflow-hidden rounded-2xl [@media(hover:none)]:flex ${featured ? 'min-h-[420px] h-full' : 'min-h-[280px] flex-1 [@media(hover:none)]:min-h-[400px]'}`}
     >
       {/* work that is actually live is openable from the tile */}
       {'href' in project && project.href && (
@@ -117,7 +117,7 @@ function ProjectCard({
       />
 
       {/* Base gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 [@media(hover:none)]:via-black/70 [@media(hover:none)]:via-55% [@media(hover:none)]:to-black/30" />
 
       {/* Hover colour wash */}
       <div
@@ -131,8 +131,8 @@ function ProjectCard({
         style={{ background: `linear-gradient(90deg, ${project.accent}, transparent)` }}
       />
 
-      {/* Content */}
-      <div className="absolute inset-0 p-6 flex flex-col justify-between">
+      {/* Content — on touch devices it sets the card's height, so no text is cut off */}
+      <div className="absolute inset-0 p-6 flex flex-col justify-between [@media(hover:none)]:relative [@media(hover:none)]:min-w-0 [@media(hover:none)]:flex-1 [@media(hover:none)]:gap-10">
         {/* Top row */}
         <div className="flex items-start justify-between">
           <span
@@ -143,9 +143,9 @@ function ProjectCard({
           </span>
 
           {/* Stat — appears on hover (always visible on touch devices) */}
-          <div className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-400 text-right [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0">
+          <div className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 [text-shadow:0_1px_8px_rgba(0,0,0,0.75)] transition-all duration-400 text-right [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0">
             <div className="text-2xl font-black text-white leading-none">{project.stat}</div>
-            <div className="text-[10px] text-white/60 mt-0.5">{project.statLabel}</div>
+            <div className="text-[10px] text-white/85 mt-0.5">{project.statLabel}</div>
           </div>
         </div>
 
@@ -162,14 +162,14 @@ function ProjectCard({
           {/* Description + tags slide in on hover (expanded on touch devices) */}
           <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500 [@media(hover:none)]:grid-rows-[1fr]">
             <div className="overflow-hidden">
-              <p className="text-white/75 text-sm leading-relaxed pt-2 pb-3">
+              <p className="text-white/85 text-sm leading-relaxed pt-2 pb-3">
                 {project.desc}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[11px] px-2.5 py-0.5 rounded-lg font-medium text-white/70 backdrop-blur-sm"
+                    className="text-[11px] px-2.5 py-0.5 rounded-lg font-medium text-white/85 backdrop-blur-sm"
                     style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)' }}
                   >
                     {tag}
@@ -190,8 +190,8 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section-padding relative overflow-hidden">
-      <div className="orb w-[500px] h-[500px] bg-violet-900/20 opacity-30 top-[-100px] right-[-200px] pointer-events-none" />
-      <div className="orb w-[400px] h-[400px] bg-indigo-900/20 opacity-20 bottom-[-100px] left-[-150px] pointer-events-none" />
+      <div className="orb w-[500px] h-[500px] bg-violet-400/20 opacity-30 top-[-100px] right-[-200px] pointer-events-none" />
+      <div className="orb w-[400px] h-[400px] bg-indigo-400/20 opacity-20 bottom-[-100px] left-[-150px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">
         {/* Header */}

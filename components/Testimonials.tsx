@@ -67,7 +67,7 @@ export default function Testimonials() {
 
   return (
     <section className="section-padding relative overflow-hidden" style={{ background: 'var(--bg)' }}>
-      <div className="orb w-[400px] h-[400px] bg-violet-900 opacity-15 top-0 right-[-100px] pointer-events-none" />
+      <div className="orb w-[400px] h-[400px] bg-violet-400 opacity-15 top-0 right-[-100px] pointer-events-none" />
 
       <div className="relative max-w-4xl mx-auto px-6">
         {/* Header */}

@@ -264,7 +264,7 @@ export default function OurStory() {
         <hr className="my-[2vw] border-t border-[color:var(--line)]" />
         <div>
           <a
-            href="#contact"
+            href="/#contact"
             onClick={(e) => {
               e.preventDefault();
               (document.querySelector('#contact') ? document.querySelector('#contact')!.scrollIntoView({ behavior: 'smooth' }) : window.location.assign('/#contact'));

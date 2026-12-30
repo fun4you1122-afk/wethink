@@ -127,7 +127,7 @@ export default function LogoAssembly() {
           style={{ opacity: hintOpacity }}
           className="absolute bottom-10 flex flex-col items-center gap-2"
         >
-          <span className="text-[10px] uppercase tracking-widest text-gray-500">Scroll to assemble</span>
+          <span className="text-[10px] uppercase tracking-widest text-gray-600">Scroll to assemble</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}

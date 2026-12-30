@@ -108,7 +108,7 @@ export const TestimonialStack = ({ testimonials, visibleBehind = 2 }: Testimonia
 
         const tagClasses = (type: 'featured' | 'default') =>
           type === 'featured'
-            ? 'bg-violet-500/20 text-violet-300 border border-violet-500/30'
+            ? 'bg-violet-500/15 text-violet-700 border border-violet-500/30'
             : 'bg-black/5 text-[color:var(--text-muted)] border border-black/10';
 
         return (

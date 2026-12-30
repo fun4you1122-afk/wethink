@@ -14,14 +14,14 @@ export default function Welcome() {
       className="relative overflow-hidden py-28 md:py-36"
       style={{ background: 'var(--bg)' }}
     >
-      <div className="orb w-[500px] h-[500px] bg-violet-900 opacity-20 top-[-150px] left-[-150px] pointer-events-none" />
-      <div className="orb w-[350px] h-[350px] bg-purple-900 opacity-15 bottom-[-80px] right-[-80px] pointer-events-none" style={{ animationDelay: '2s' }} />
+      <div className="orb w-[500px] h-[500px] bg-violet-400 opacity-20 top-[-150px] left-[-150px] pointer-events-none" />
+      <div className="orb w-[350px] h-[350px] bg-purple-300 opacity-15 bottom-[-80px] right-[-80px] pointer-events-none" style={{ animationDelay: '2s' }} />
       <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
 
         {inView && (
-          <TextEffect per="char" preset="blur" delay={0} as="p" className="section-label mx-auto mb-6">
+          <TextEffect per="char" preset="blur" delay={0} as="p" className="section-label mx-auto mb-6 max-sm:!gap-0 max-sm:before:mr-2">
             Abu Dhabi, UAE — Est. 2019
           </TextEffect>
         )}

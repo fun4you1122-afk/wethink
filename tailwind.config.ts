@@ -21,7 +21,7 @@ const config: Config = {
         'accent-pink': '#EC4899',
         muted: '#6B7280',
         'text-primary': '#F8F8FF',
-        'text-muted': '#9CA3AF',
+        'text-muted': '#5B6270',
         // shadcn CSS-variable tokens
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
