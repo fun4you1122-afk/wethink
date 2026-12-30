@@ -135,7 +135,7 @@ function LetterSheet({ open, onRead }: { open: MotionValue<number>; onRead: () =
   const rotateY = useTransform(open, [0, 1], [-20, 0])
   const rotateZ = useTransform(open, [0, 1], [5, -2])
   const flat = useTransform(open, (v) => (v > 0.985 ? 1 : 0))
-  const shadow = useTransform(open, [0, 1], [0.35, 1])
+  const shadow = useTransform(open, [0.6, 1], [0, 1])
 
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -241,20 +241,23 @@ function LetterSheet({ open, onRead }: { open: MotionValue<number>; onRead: () =
 }
 
 export default function AmbassadorLetter() {
-  const block = useRef<HTMLDivElement>(null)
+  const paper = useRef<HTMLDivElement>(null)
   const quote = useRef<HTMLQuoteElement>(null)
   const [reading, setReading] = useState(false)
   const still = useStill()
 
-  const { scrollYProgress } = useScroll({ target: block, offset: ['start 0.95', 'start 0.3'] })
+  // it starts to open once the folded sheet itself is in view, and is flat before it reaches the top
+  const { scrollYProgress } = useScroll({ target: paper, offset: ['start 0.74', 'start 0.2'] })
   const { scrollYProgress: read } = useScroll({ target: quote, offset: ['start 0.92', 'end 0.6'] })
   const opening = useSpring(scrollYProgress, { stiffness: 110, damping: 26, mass: 0.4 })
   const finished = useMotionValue(1)
 
   return (
-    <div ref={block} className="relative mx-auto max-w-6xl px-6">
+    <div className="relative mx-auto max-w-6xl px-6">
       <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,10fr)_minmax(0,11fr)] lg:gap-20">
-        <LetterSheet open={still ? finished : opening} onRead={() => setReading(true)} />
+        <div ref={paper}>
+          <LetterSheet open={still ? finished : opening} onRead={() => setReading(true)} />
+        </div>
 
         <figure>
           <div className="flex items-center gap-4">
