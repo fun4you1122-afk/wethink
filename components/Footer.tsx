@@ -17,9 +17,9 @@ const footerLinks = {
   ],
   Services: SERVICE_LINES.map((s) => ({ label: s.title, href: '/services' })),
   Legal: [
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms of Service', href: '#' },
-    { label: 'Cookie Policy', href: '#' },
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Cookie Policy', href: '/cookies' },
   ],
 }
 
@@ -83,9 +83,9 @@ export default function Footer() {
                 <motion.a
                   key={s.name}
                   href={s.href}
-                  whileHover={{ y: -2, color: '#A78BFA' }}
+                  whileHover={{ y: -2, color: '#6D28D9' }}
                   transition={{ duration: 0.2 }}
-                  className="w-9 h-9 glass rounded-xl flex items-center justify-center text-text-muted hover:text-violet-400 transition-colors"
+                  className="w-9 h-9 glass rounded-xl flex items-center justify-center text-text-muted hover:text-violet-700 transition-colors"
                   title={s.name}
                   target="_blank"
                   rel="noreferrer"
@@ -103,23 +103,21 @@ export default function Footer() {
               <ul className="flex flex-col gap-3">
                 {links.map((link) => (
                   <li key={link.label}>
-                    {link.href === '#' ? (
-                      <span className="text-text-muted/50 text-sm cursor-default">{link.label}</span>
-                    ) : link.href.includes('.pdf') ? (
+                    {link.href.includes('.pdf') ? (
                       /* a file in /public is not a route, so let the browser
                          fetch it rather than asking the router to navigate */
                       <a
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-text-muted text-sm hover:text-violet-400 transition-colors text-left"
+                        className="text-text-muted text-sm hover:text-violet-700 transition-colors text-left"
                       >
                         {link.label}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-text-muted text-sm hover:text-violet-400 transition-colors text-left"
+                        className="text-text-muted text-sm hover:text-violet-700 transition-colors text-left"
                       >
                         {link.label}
                       </Link>

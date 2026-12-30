@@ -80,7 +80,7 @@
   --teal: #8B5CF6;
   --teal-dark: #6D28D9;
   --text: #374151;
-  --text-muted: #6B7280;
+  --text-muted: #5B6270;
   /* Sampled straight off the logo mark, left stroke through to the dot, so
      the wordmark on the page is the same ramp as the mark beside it. */
   --logo-1: #00B4BD;
@@ -256,7 +256,7 @@ p { text-wrap: pretty; }
   gap: 0.5rem;
   padding: 0.85rem 2rem;
   background: transparent;
-  color: var(--primary-light);
+  color: var(--primary);
   font-weight: 700;
   font-size: 0.9rem;
   letter-spacing: 0.03em;

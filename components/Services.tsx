@@ -18,6 +18,7 @@ const services = [
     title: 'Digital Transformation & AI',
     description: 'End-to-end overhaul of how the business runs — process, culture and technology — with AI applied where it moves the numbers rather than where it decorates the slide. Aligned with UAE Vision 2031.',
     color: '#7C3AED',
+    ink: '#6D28D9',
     stat: '70% faster onboarding',
     capabilities: [
       'Operating model & process design',
@@ -40,6 +41,7 @@ const services = [
     title: 'Data Analytics & Decision Intelligence',
     description: 'Raw data turned into decisions — dashboards leaders actually open, forecasts they can act on, and a warehouse underneath that the numbers can be trusted from.',
     color: '#F59E0B',
+    ink: '#92400E',
     stat: 'Real-time dashboards',
     capabilities: [
       'BI dashboards & executive reporting',
@@ -62,6 +64,7 @@ const services = [
     title: 'Business Systems & Digital Platforms',
     description: 'The systems the business actually runs on: bespoke software, the integrations between it, the cloud underneath and the security around all of it — built to scale and to stay up.',
     color: '#0EA5E9',
+    ink: '#0369A1',
     stat: '99.98% uptime delivered',
     capabilities: [
       'Custom web, mobile & enterprise apps',
@@ -83,6 +86,7 @@ const services = [
     title: 'Strategy, Transformation & Optimization',
     description: 'Advisory that ends in delivery — strategy and roadmaps at the top, and the PMO discipline underneath that keeps complex programmes on time, on budget and on scope.',
     color: '#4F46E5',
+    ink: '#4338CA',
     stat: '100% on-time delivery',
     capabilities: [
       'C-suite advisory and roadmapping',
@@ -106,6 +110,7 @@ const services = [
     title: 'Brand, Events & Media',
     description: 'How the work is seen. Brand systems, the digital platforms around an event, and the film and photography that carry it — from the invitation in someone\u2019s hand to the room on the day.',
     color: '#059669',
+    ink: '#047857',
     stat: 'From invitation to the room',
     capabilities: [
       'Brand identity and design systems',
@@ -184,7 +189,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
           className="absolute inset-0"
           style={{
             background: isFeatured
-              ? `linear-gradient(145deg, ${service.color} 0%, ${service.color}B8 100%)`
+              ? `linear-gradient(145deg, #6D28D9 0%, ${service.color} 100%)`
               : '#FFFFFF',
             border: isFeatured ? 'none' : '1px solid rgba(16,35,46,0.08)',
             borderRadius: 'inherit',
@@ -270,7 +275,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
             </h3>
             <p
               className="text-sm leading-relaxed"
-              style={{ color: isFeatured ? 'rgba(255,255,255,0.7)' : 'var(--text-muted)' }}
+              style={{ color: isFeatured ? 'rgba(255,255,255,0.9)' : 'var(--text-muted)' }}
             >
               {service.description}
             </p>
@@ -288,7 +293,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
               className="w-1.5 h-1.5 rounded-full animate-pulse flex-shrink-0"
               style={{ background: isFeatured ? '#fff' : service.color }}
             />
-            <span className="text-xs font-bold" style={{ color: isFeatured ? '#fff' : service.color }}>
+            <span className="text-xs font-bold" style={{ color: isFeatured ? '#fff' : service.ink }}>
               {service.stat}
             </span>
           </div>
@@ -304,7 +309,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
                 />
                 <span
                   className="text-[13px] leading-snug"
-                  style={{ color: isFeatured ? 'rgba(255,255,255,0.78)' : 'var(--text-muted)' }}
+                  style={{ color: isFeatured ? 'rgba(255,255,255,0.92)' : 'var(--text-muted)' }}
                 >
                   {capability}
                 </span>
@@ -320,7 +325,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
                 className="text-[11px] font-medium px-2.5 py-1 rounded-lg"
                 style={{
                   background: isFeatured ? 'rgba(255,255,255,0.08)' : 'rgba(124,58,237,0.1)',
-                  color: isFeatured ? 'rgba(255,255,255,0.65)' : 'var(--text-muted)',
+                  color: isFeatured ? 'rgba(255,255,255,0.9)' : 'var(--text-muted)',
                   border: `1px solid ${isFeatured ? 'rgba(255,255,255,0.12)' : 'rgba(124,58,237,0.2)'}`,
                 }}
               >
@@ -335,7 +340,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
             animate={hovered ? { x: 4 } : { x: 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             className="flex items-center gap-1.5 text-sm font-semibold mt-1 w-fit"
-            style={{ color: isFeatured ? '#fff' : service.color }}
+            style={{ color: isFeatured ? '#fff' : service.ink }}
           >
             <span>Get started</span>
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
@@ -355,7 +360,7 @@ export default function Services() {
   return (
     <section id="services" className="section-padding relative overflow-hidden">
       <div className="absolute inset-0" style={{ background: 'var(--surface-2)' }} />
-      <div className="orb w-[500px] h-[500px] bg-violet-900 opacity-25 top-0 right-[-200px] pointer-events-none" />
+      <div className="orb w-[500px] h-[500px] bg-violet-300 opacity-30 top-0 right-[-200px] pointer-events-none" />
       <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">

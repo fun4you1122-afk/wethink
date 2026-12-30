@@ -91,14 +91,14 @@ export default function HomeHero() {
             style={{ border: '1px solid rgba(233,216,253,0.9)' }}
           >
             <div className="flex min-w-0 flex-1 items-center gap-2 pl-3 sm:pl-0">
-              <Search className="h-[18px] w-[18px] shrink-0" style={{ color: '#9ca3af' }} />
+              <Search className="h-[18px] w-[18px] shrink-0" style={{ color: 'var(--text-muted)' }} />
               <input
                 value={brief}
                 onChange={(e) => setBrief(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && send()}
                 placeholder="Tell us what you need"
                 aria-label="Tell us what you need"
-                className="min-w-0 flex-1 bg-transparent py-3 text-[16px] outline-none placeholder:text-[#9ca3af]"
+                className="min-w-0 flex-1 bg-transparent py-3 text-[16px] outline-none placeholder:text-[#6b7280]"
                 style={{ color: 'var(--text)' }}
               />
             </div>

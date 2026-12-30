@@ -56,13 +56,13 @@ export default function CityBand() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="mx-auto w-full max-w-7xl px-6 pb-12"
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em]" style={{ color: 'var(--primary-tint, #C0AAFD)' }}>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em]" style={{ color: '#DDD6FE' }}>
               Where we work
             </p>
             <h2 className="mt-3 max-w-2xl text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.08] tracking-tight text-white">
               Abu Dhabi, since 2019
             </h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/60">
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/80">
               Based on Al Reem Island, working with organisations across the UAE and the Gulf.
             </p>
           </motion.div>
@@ -73,7 +73,7 @@ export default function CityBand() {
           href={PHOTO.source}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute bottom-2 right-3 text-[10px] text-white/35 no-underline transition-colors hover:text-white/70"
+          className="absolute bottom-2 right-3 text-[10px] text-white/80 no-underline transition-colors hover:text-white"
         >
           Photo: {PHOTO.author}, {PHOTO.licence}
         </a>

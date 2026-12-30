@@ -14,21 +14,21 @@ const caseStudies = [
     title: 'Albina Alareeq Contracting — Digital Transformation',
     description:
       'End-to-end digital transformation for Albina Alareeq Contracting & General Maintenance, Abu Dhabi — a brand-aligned corporate website plus a connected project-management portal unifying tender pipeline, site progress, HSE compliance, and manpower tracking across 12 active job sites.',
-    image: 'https://i.ibb.co/QzN1cV6/file-0000000087f471f4a9d98070fbbeddff.png',
+    image: '/case-studies/albina-alareeq.webp',
   },
   {
     id: '02',
     title: 'Nabe Eldiyafa Brand & Digital Ecosystem',
     description:
       'Full digital launch for a heritage Damascene restaurant in Abu Dhabi — brand identity refresh, a bilingual reservations website, and a 12-month social media programme with original photography and video in Arabic and English.',
-    image: 'https://i.ibb.co/QjFqR7JC/Chat-GPT-Image-May-25-2026-10-03-08-PM.png',
+    image: '/case-studies/nabe-eldiyafa.webp',
   },
   {
     id: '04',
     title: 'KidiVerse — Kids-Safe Streaming Platform',
     description:
       'A kids-first video streaming platform for a family media operator in Amman, Jordan — curated Arabic and English content, six layers of parental controls, screen-time governance, and child-friendly UX engineered to meet international child-safety standards.',
-    image: 'https://i.ibb.co/p61pBBwp/file-0000000052d871f4a2b4ce263fc0d495.png',
+    image: '/case-studies/kidiverse.webp',
   },
 ]
 

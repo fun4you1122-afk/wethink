@@ -69,7 +69,7 @@ const Gallery4 = ({
               aria-label="Previous case study"
               onClick={() => carouselApi?.scrollPrev()}
               disabled={!canScrollPrev}
-              className="h-11 w-11 rounded-full border-violet-500/30 bg-transparent hover:bg-violet-500/10 disabled:opacity-30 text-violet-300"
+              className="h-11 w-11 rounded-full border-violet-500/30 bg-transparent hover:bg-violet-500/10 disabled:opacity-30 text-violet-700"
             >
               <ArrowLeft className="size-5" />
             </Button>
@@ -79,7 +79,7 @@ const Gallery4 = ({
               aria-label="Next case study"
               onClick={() => carouselApi?.scrollNext()}
               disabled={!canScrollNext}
-              className="h-11 w-11 rounded-full border-violet-500/30 bg-transparent hover:bg-violet-500/10 disabled:opacity-30 text-violet-300"
+              className="h-11 w-11 rounded-full border-violet-500/30 bg-transparent hover:bg-violet-500/10 disabled:opacity-30 text-violet-700"
             >
               <ArrowRight className="size-5" />
             </Button>
@@ -157,7 +157,7 @@ const Gallery4 = ({
             aria-label="Previous case study"
             onClick={() => carouselApi?.scrollPrev()}
             disabled={!canScrollPrev}
-            className="h-10 w-10 rounded-full border-violet-500/30 bg-transparent hover:bg-violet-500/10 disabled:opacity-30 text-violet-300"
+            className="h-10 w-10 rounded-full border-violet-500/30 bg-transparent hover:bg-violet-500/10 disabled:opacity-30 text-violet-700"
           >
             <ArrowLeft className="size-4" />
           </Button>
@@ -167,7 +167,7 @@ const Gallery4 = ({
             aria-label="Next case study"
             onClick={() => carouselApi?.scrollNext()}
             disabled={!canScrollNext}
-            className="h-10 w-10 rounded-full border-violet-500/30 bg-transparent hover:bg-violet-500/10 disabled:opacity-30 text-violet-300"
+            className="h-10 w-10 rounded-full border-violet-500/30 bg-transparent hover:bg-violet-500/10 disabled:opacity-30 text-violet-700"
           >
             <ArrowRight className="size-4" />
           </Button>

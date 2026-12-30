@@ -71,7 +71,7 @@ export default function Navbar() {
             scrolled
               ? 'rounded-2xl glass py-3 shadow-xl shadow-violet-900/10'
               : 'rounded-2xl py-4 bg-transparent'
-          }`}>
+          }`} style={scrolled ? { background: 'rgba(255,255,255,0.93)' } : undefined}>
             {/* Logo */}
             <Link href="/" className="flex-shrink-0">
               <Logo size="sm" />
@@ -92,7 +92,7 @@ export default function Navbar() {
                           ? '#ffffff'
                           : 'rgba(255,255,255,0.62)'
                         : isActive
-                          ? '#7C3AED'
+                          ? '#6D28D9'
                           : 'var(--text-muted)',
                       background: isActive
                         ? overDarkHero
@@ -180,7 +180,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="text-3xl font-bold hover:text-violet-400 transition-colors duration-300"
+                    className="text-3xl font-bold hover:text-violet-700 transition-colors duration-300"
                     style={{ color: pathname === link.href ? '#7C3AED' : 'var(--text)' }}
                   >
                     {link.label}

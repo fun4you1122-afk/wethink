@@ -75,7 +75,7 @@ export default function PricingSection() {
       <div
         className="pointer-events-none absolute left-[10%] right-[10%] top-[-10%] w-[80%] h-[80%]"
         style={{
-          background: "radial-gradient(circle at center, rgba(20,184,166,0.14) 0%, transparent 65%)",
+          background: "radial-gradient(closest-side, rgba(20,184,166,0.16) 0%, transparent 100%)",
         }}
       />
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
@@ -142,7 +142,7 @@ export default function PricingSection() {
                   <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-violet-400 via-violet-500 to-violet-600" />
                 )}
                 {plan.popular && (
-                  <div className="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-widest bg-gradient-to-r from-violet-500 to-violet-600 text-white px-2.5 py-1 rounded-full">
+                  <div className="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-widest bg-gradient-to-r from-violet-600 to-violet-700 text-white px-2.5 py-1 rounded-full">
                     Most Popular
                   </div>
                 )}
@@ -159,7 +159,7 @@ export default function PricingSection() {
                     className={cn(
                       "block w-full mb-6 py-3 px-4 rounded-xl text-center text-sm font-semibold transition-all duration-200",
                       plan.popular
-                        ? "bg-gradient-to-r from-violet-500 to-violet-600 text-white shadow-md shadow-violet-900/20 hover:opacity-90"
+                        ? "bg-gradient-to-r from-violet-600 to-violet-700 text-white shadow-md shadow-violet-900/20 hover:opacity-90"
                         : "bg-white border border-slate-300 hover:border-violet-500/60 hover:bg-violet-50/50"
                     )}
                     style={plan.popular ? undefined : { color: 'var(--text)' }}

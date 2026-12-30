@@ -42,7 +42,7 @@ export default function About() {
         style={{ y: bgY }}
         className="absolute pointer-events-none"
       >
-        <div className="orb w-[700px] h-[700px] bg-violet-900 opacity-15 top-[-200px] left-[-300px]" />
+        <div className="orb w-[700px] h-[700px] bg-violet-400 opacity-15 top-[-200px] left-[-300px]" />
       </motion.div>
 
       <div className="relative max-w-7xl mx-auto px-6">
@@ -150,7 +150,7 @@ export default function About() {
               <div className="w-12 h-1 bg-gradient-to-r from-violet-500 to-accent rounded-full mx-auto mb-5" />
 
               <h3 className="text-2xl font-bold mb-1" style={{ color: 'var(--text)' }}>Rasha Aljalam</h3>
-              <p className="text-violet-400 font-semibold text-sm tracking-wide uppercase mb-4">
+              <p className="text-violet-700 font-semibold text-sm tracking-wide uppercase mb-4">
                 Chief Executive Officer
               </p>
 
@@ -196,7 +196,7 @@ export default function About() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-9 h-9 rounded-full glass flex items-center justify-center text-text-muted hover:text-violet-400 transition-colors"
+                    className="w-9 h-9 rounded-full glass flex items-center justify-center text-text-muted hover:text-violet-700 transition-colors"
                     title={s.label}
                   >
                     {s.icon}
@@ -214,7 +214,7 @@ export default function About() {
               className="flex items-center gap-2 glass rounded-full px-5 py-2.5 text-sm"
               style={{ color: 'var(--text-muted)' }}
             >
-              <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-violet-400">
+              <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-violet-600">
                 <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
               </svg>
               <span>Pixel, Al Reem Island, Abu Dhabi, UAE</span>

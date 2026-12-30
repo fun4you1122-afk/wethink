@@ -236,7 +236,7 @@ export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTim
                         <Badge className={`px-2 text-xs ${getStatusStyles(item.status)}`}>
                           {item.status === "completed" ? "DELIVERED" : item.status === "in-progress" ? "ACTIVE" : "AVAILABLE"}
                         </Badge>
-                        <span className="text-xs font-mono text-gray-400">{item.date}</span>
+                        <span className="text-xs font-mono text-gray-500">{item.date}</span>
                       </div>
                       <CardTitle className="text-sm mt-2 text-gray-900">{item.title}</CardTitle>
                     </CardHeader>
@@ -254,8 +254,8 @@ export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTim
                       {item.relatedIds.length > 0 && (
                         <div className="mt-4 pt-3 border-t border-violet-100">
                           <div className="flex items-center mb-2 gap-1">
-                            <Link size={10} className="text-gray-400" />
-                            <h4 className="text-xs uppercase tracking-wider font-medium text-gray-400">Related Services</h4>
+                            <Link size={10} className="text-gray-500" />
+                            <h4 className="text-xs uppercase tracking-wider font-medium text-gray-500">Related Services</h4>
                           </div>
                           <div className="flex flex-wrap gap-1">
                             {item.relatedIds.map((relatedId) => {
@@ -269,7 +269,7 @@ export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTim
                                   onClick={(e) => { e.stopPropagation(); toggleItem(relatedId); }}
                                 >
                                   {rel?.title}
-                                  <ArrowRight size={8} className="ml-1 text-violet-400" />
+                                  <ArrowRight size={8} className="ml-1 text-violet-600" />
                                 </Button>
                               );
                             })}

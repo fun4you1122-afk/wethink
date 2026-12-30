@@ -85,7 +85,7 @@ export default function Engagements() {
               <h3 className="mt-3 text-[19px] font-bold leading-snug" style={{ color: 'var(--text)' }}>{e.title}</h3>
               <p className="mt-1.5 text-[13.5px]" style={{ color: 'var(--text-muted)' }}>{e.client}</p>
               <p className="mt-4 flex-1 text-[14.5px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>{e.body}</p>
-              <p className="mt-5 text-[12.5px]" style={{ color: '#9ca3af' }}>{e.meta}</p>
+              <p className="mt-5 text-[12.5px]" style={{ color: 'var(--text-muted)' }}>{e.meta}</p>
               {e.href && (
                 <a
                   href={e.href}
