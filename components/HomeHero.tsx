@@ -19,11 +19,11 @@ const ease = [0.16, 1, 0.3, 1] as const
    pointed at ids the services page does not have, so they all land on the
    section itself. */
 const TOPICS = [
-  { label: 'AI & Automation', href: '/services#services' },
-  { label: 'Data & Analytics', href: '/services#services' },
-  { label: 'Systems & Platforms', href: '/services#services' },
-  { label: 'Strategy', href: '/services#services' },
-  { label: 'Brand & Events', href: '/services#services' },
+  { label: 'AI & Digital Solutions', href: '/services/ai-digital-solutions' },
+  { label: 'Data & Analytics', href: '/services/data-analytics' },
+  { label: 'Websites & Systems', href: '/services/websites-systems' },
+  { label: 'Business Consulting', href: '/services/business-consulting' },
+  { label: 'Branding & Events', href: '/services/branding-events' },
 ]
 
 export default function HomeHero() {
@@ -76,9 +76,8 @@ export default function HomeHero() {
           className="mx-auto mt-7 max-w-2xl text-[17px] leading-relaxed md:text-[19px]"
           style={{ color: 'var(--text-muted)' }}
         >
-          Cloud, cybersecurity, custom software and data for government,
-          financial institutions and growing companies across the UAE and the
-          Gulf.
+          Information technology and consulting for government entities,
+          embassies and private organisations across the UAE, from Abu Dhabi.
         </motion.p>
 
         <motion.div
