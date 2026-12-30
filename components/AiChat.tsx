@@ -195,8 +195,8 @@ export default function AiChat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
             transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="fixed bottom-24 md:bottom-40 right-4 md:right-6 z-[998] w-[340px] md:w-[380px] flex flex-col rounded-2xl overflow-hidden shadow-2xl shadow-violet-500/20"
-            style={{ height: 'min(520px, calc(100dvh - 120px))', background: 'var(--surface)', border: '1px solid rgba(167,139,250,0.2)' }}
+            className="ai-window fixed z-[998] flex flex-col rounded-2xl overflow-hidden shadow-2xl shadow-violet-500/20"
+            style={{ background: 'var(--surface)', border: '1px solid rgba(167,139,250,0.2)' }}
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-violet-100 flex-shrink-0"
@@ -344,7 +344,8 @@ export default function AiChat() {
         onClick={() => setOpen((v) => !v)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.94 }}
-        className="fixed bottom-24 right-4 md:right-6 z-[999] flex h-12 w-12 items-center justify-center rounded-full shadow-lg shadow-violet-900/20"
+        // on a phone the open window has its own close button, and this one would cover its send button
+        className={`fixed bottom-24 right-4 md:right-6 z-[999] flex h-12 w-12 items-center justify-center rounded-full shadow-lg shadow-violet-900/20 ${open ? 'max-md:hidden' : ''}`}
         style={{ background: 'linear-gradient(135deg, #6D28D9, #7C3AED)' }}
         title="Chat with WeThink AI"
       >

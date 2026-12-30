@@ -25,10 +25,13 @@ const ROLL = { duration: 0.62, ease: [0.22, 1, 0.28, 1] as const }
 export default function WeWordmark({
   className = '',
   ramp = 'var(--logo-ramp)',
+  run = true,
 }: {
   className?: string
   /** swap for --logo-ramp-on-dark when the wordmark sits over video */
   ramp?: string
+  /** false while the wordmark is out of sight; it starts from WeThink again */
+  run?: boolean
 }) {
   const [i, setI] = useState(0)
   const [still, setStill] = useState(false)
@@ -57,9 +60,13 @@ export default function WeWordmark({
       setStill(true)
       return
     }
+    if (!run) {
+      const back = window.setTimeout(() => setI(0), 400)
+      return () => window.clearTimeout(back)
+    }
     const id = window.setInterval(() => setI((n) => (n + 1) % WORDS.length), 2600)
     return () => window.clearInterval(id)
-  }, [])
+  }, [run])
 
   const clip: React.CSSProperties = {
     backgroundImage: ramp,

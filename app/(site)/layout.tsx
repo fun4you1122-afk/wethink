@@ -1,9 +1,14 @@
-import type { Metadata } from 'next'
-import SiteShell from '@/components/site/SiteShell'
-import { siteMetadata } from '@/lib/metadata'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import LandOnSection from '@/components/LandOnSection'
 
-export const metadata: Metadata = siteMetadata('en')
-
-export default function EnglishLayout({ children }: { children: React.ReactNode }) {
-  return <SiteShell lang="en">{children}</SiteShell>
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <LandOnSection />
+      <Navbar />
+      <main>{children}</main>
+      <Footer />
+    </>
+  )
 }

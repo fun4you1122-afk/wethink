@@ -23,6 +23,10 @@ export default function Navbar() {
   // once the glass panel appears on scroll. The home hero is pale, so the bar
   // keeps its normal colours there; the company profile is near-black.
   const overDarkHero = pathname === '/company-profile' && !scrolled
+  // On Home the bar is white glass from the start, and as wide as the hero
+  // until the visitor scrolls. Everywhere else it appears on scroll.
+  const home = pathname === '/'
+  const glass = scrolled || home
 
   useEffect(() => {
     let last = 0
@@ -60,18 +64,20 @@ export default function Navbar() {
   return (
     <>
       {/* Floating pill navbar */}
-      <div className="fixed top-0 left-0 right-0 z-[1002] flex justify-center px-4 pt-4 pointer-events-none">
+      <div className={`fixed top-0 left-0 right-0 z-[1002] flex justify-center px-4 pt-4 pointer-events-none ${home ? '[@media(max-height:480px)]:pt-2' : ''}`}>
         <motion.header
           initial={{ y: -80, opacity: 0 }}
           animate={{ y: hidden ? -80 : 0, opacity: hidden ? 0 : 1 }}
           transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-          className="w-full max-w-5xl pointer-events-auto"
+          className={`w-full pointer-events-auto transition-[max-width] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+            home && !scrolled ? 'max-w-[1336px]' : 'max-w-5xl'
+          }`}
         >
           <div className={`flex items-center justify-between px-5 transition-all duration-500 ${
-            scrolled
+            glass
               ? 'rounded-2xl glass py-3 shadow-xl shadow-violet-900/10'
               : 'rounded-2xl py-4 bg-transparent'
-          }`} style={scrolled ? { background: 'rgba(255,255,255,0.93)' } : undefined}>
+          } ${home ? '[@media(max-height:480px)]:py-1' : ''}`} style={glass ? { background: scrolled ? 'rgba(255,255,255,0.93)' : 'rgba(255,255,255,0.8)' } : undefined}>
             {/* Logo */}
             <Link href="/" className="flex-shrink-0">
               <Logo size="sm" />

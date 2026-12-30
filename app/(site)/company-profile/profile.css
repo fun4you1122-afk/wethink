@@ -1,0 +1,95 @@
+/* The web company profile, in the same clothes as the PDF.
+
+   The client's deck is a dark document: a near-black navy ground with violet
+   and cyan glows, Archivo Light set very large and in sentence case, and
+   lists that are hairline-ruled rows of number, small line icon and label.
+   This page follows it.
+
+   Everything is scoped under .cp so the palette and the two faces stay on
+   this page and nothing leaks into the rest of the site. */
+
+@font-face{font-family:'CPDisp';src:url('/fonts/Archivo-Light.ttf') format('truetype');font-weight:300;font-display:swap}
+@font-face{font-family:'CPDisp';src:url('/fonts/Archivo-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'CPDisp';src:url('/fonts/Archivo-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'CPDisp';src:url('/fonts/Archivo-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'CPMark';src:url('/fonts/Poppins-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'CPMark';src:url('/fonts/Poppins-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+
+.cp{
+  --bg:#070B22;
+  --ink:#FFFFFF;
+  --muted:#9AA3C0;
+  --dim:#6E779A;
+  --rule:rgba(255,255,255,.13);
+  --accent:#3D8BFF;
+  --cyan:#22D3EE;
+  --violet:#A855F7;
+  position:relative;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'CPDisp',system-ui,sans-serif;
+  font-weight:300;
+  overflow:hidden;
+}
+
+/* the glows the deck's pages carry in their corners */
+.cp-glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(46% 38% at 6% 88%, rgba(168,85,247,.20), rgba(168,85,247,0) 70%),
+    radial-gradient(40% 34% at 96% 8%, rgba(34,211,238,.13), rgba(34,211,238,0) 70%)}
+.cp > section{position:relative;z-index:1}
+
+/* ── the signature ─────────────────────────────────────── */
+.cp-lockup{display:flex;align-items:center;gap:16px}
+.cp-lockup img{height:46px;width:auto;display:block}
+.cp-lockup .n{font-family:'CPMark';font-weight:700;font-size:25px;line-height:1;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.cp-lockup .t{font-family:'CPMark';font-weight:600;font-size:9.5px;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--cyan);margin-top:8px}
+
+/* ── type ──────────────────────────────────────────────── */
+.cp h1,.cp h2{font-family:'CPDisp';font-weight:300;margin:0;letter-spacing:-.018em;
+  line-height:1.03}
+.cp h1{font-size:clamp(42px,7.4vw,92px)}
+.cp h2{font-size:clamp(30px,4.6vw,56px)}
+.cp h3{font-family:'CPDisp';font-weight:400;margin:0;letter-spacing:-.01em}
+.cp .lead{font-weight:400;color:#C6CCE0;line-height:1.55}
+.cp .dim{color:var(--muted);line-height:1.6;font-size:14px}
+/* the small section label the deck sets in the top right of every page */
+.cp-tag{font-size:13px;font-weight:400;color:var(--muted);text-align:right}
+
+/* ── the ruled row ─────────────────────────────────────── */
+.cp-list{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.cp-row{display:grid;grid-template-columns:42px 30px 1fr;align-items:center;gap:12px;
+  border-bottom:1px solid var(--rule);padding:20px 0}
+.cp-row .n{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.cp-row .i{width:22px;height:22px;color:var(--accent)}
+.cp-row .k{font-size:clamp(17px,1.5vw,22px);font-weight:300;letter-spacing:-.01em}
+.cp-row .v{display:block;font-size:14px;color:var(--muted);margin-top:5px;line-height:1.5}
+
+/* a plain two-column capability list, no numbers */
+.cp-caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 40px}
+.cp-cap{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:12px;
+  border-bottom:1px solid var(--rule);padding:14px 0;font-size:15px;font-weight:400}
+.cp-cap .i{width:20px;height:20px;color:var(--accent)}
+
+.cp-outcome{border-left:2px solid var(--accent);padding-left:18px}
+.cp-outcome .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+  font-weight:500}
+.cp-outcome .v{margin-top:8px;font-size:15px;color:#C6CCE0;line-height:1.55}
+
+.cp-chip{display:inline-block;border:1px solid var(--rule);border-radius:999px;
+  padding:8px 16px;font-size:14px;font-weight:400;color:#C6CCE0}
+
+/* product screens keep their own light chrome, set on a panel */
+.cp-screen{border-radius:16px;padding:14px;background:rgba(255,255,255,.055);
+  border:1px solid var(--rule)}
+
+.cp-btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;
+  padding:14px 28px;font-size:14px;font-weight:500;line-height:1}
+.cp-btn-solid{background:#fff;color:#070B22}
+.cp-btn-ghost{border:1px solid rgba(255,255,255,.28);color:#fff}
+
+.cp-slogan{font-size:clamp(16px,1.6vw,20px);font-weight:400;
+  background:linear-gradient(100deg,var(--cyan),var(--accent) 48%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}

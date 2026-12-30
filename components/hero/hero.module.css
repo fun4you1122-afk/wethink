@@ -1,0 +1,817 @@
+/*
+ * The Home hero.
+ *
+ * It was drawn twice: for a computer at 1440 × 900 and for a phone at 390 × 844.
+ * --u is one pixel of that drawing, so every screen gets the same picture at its
+ * own size, and small text stops shrinking where it would become hard to read.
+ *
+ * Heights use the small viewport (svh): a phone's address bar can come and go
+ * without the page moving.
+ */
+
+.hero {
+  --vh: 1vh;
+  --ink: #1f1633;
+  --soft: #4a4458;
+  --violet: #6d28d9;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+@supports (height: 1svh) {
+  .hero {
+    --vh: 1svh;
+  }
+}
+
+/* soft light, no pattern, melting into the page below */
+.ground {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle max(70vw, 70vh) at 95% calc(10 * var(--vh)), rgba(68, 116, 227, 0.16), rgba(68, 116, 227, 0.067) 45%, rgba(68, 116, 227, 0)),
+    radial-gradient(circle max(60vw, 60vh) at 0% calc(36 * var(--vh)), rgba(0, 180, 189, 0.13), rgba(0, 180, 189, 0.055) 45%, rgba(0, 180, 189, 0)),
+    radial-gradient(circle max(80vw, 80vh) at 100% calc(95 * var(--vh)), rgba(124, 58, 237, 0.15), rgba(124, 58, 237, 0.063) 45%, rgba(124, 58, 237, 0)),
+    linear-gradient(118deg, #fff, #f6f2fd);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 220px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 220px), transparent);
+}
+
+/* ── the first screen, one above the other ─────────────────────────────── */
+
+.view {
+  --u: min(100vw / 390, 100 * var(--vh) / 844);
+  --pad: clamp(20px, 24 * var(--u), 72px);
+  --menu: 82px;
+  /* 1 on a tall phone, 0 on a short one, written as a length */
+  --tall: clamp(0px, (100 * var(--vh) - 780px) * 999, 1px);
+  /* on a short phone the buttons stand beside the chat buttons and keep clear of them */
+  --clear: calc(60px - var(--tall) * 60);
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* the menu bar, the scene, the words, some air, the strip */
+  grid-template-rows: var(--menu) minmax(max(144px, 24 * var(--vh)), 6fr) auto minmax(0, 1fr) auto;
+  min-height: calc(100 * var(--vh));
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  touch-action: pan-y pinch-zoom;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* the space the 3D scene fits itself into */
+.room {
+  grid-area: 2 / 1;
+  position: relative;
+  margin-inline: 8px;
+  pointer-events: none;
+}
+
+.still {
+  position: absolute;
+  /* the pictures have a margin for their soft shadows */
+  inset: -18%;
+  width: 136%;
+  height: 136%;
+  max-width: none;
+  object-fit: contain;
+  animation: appear 0.7s ease both;
+}
+
+/* ── the first stroke, shown before any script arrives ─────────────────── */
+
+.opener {
+  --t: min(64vw, 42 * var(--vh));
+  --edge: calc(0.0405 * var(--t));
+  position: absolute;
+  left: 50%;
+  top: calc(53 * var(--vh));
+  width: var(--t);
+  height: calc(3.866 * var(--t));
+  padding: var(--edge);
+  border-radius: calc(var(--t) / 2);
+  background:
+    linear-gradient(rgba(84, 224, 214, 0.34) 20%, rgba(84, 200, 220, 0) 52%, rgba(24, 70, 158, 0.24) 82%),
+    linear-gradient(90deg, #4f7dab, #2f769f 1.4%, #2a7ba4 2.6%, #2f8ab0 4.1%, #3390b6 95.9%, #48a0c4 96.8%, #b9e4f1 97.4%, #58aacd 98%, #46a2c4 99.2%, #8fc9dd);
+  box-shadow: calc(0.02 * var(--t)) calc(0.29 * var(--t)) calc(0.5 * var(--t)) calc(-0.05 * var(--t)) rgba(42, 14, 99, 0.32);
+  transform: translate(-50%, -50%) rotate(-25.87deg);
+  pointer-events: none;
+}
+
+.glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--t) / 2 - var(--edge));
+  background: #6fb9c4;
+}
+
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 calc(0.2 * var(--t)) calc(0.015 * var(--t)) rgba(7, 151, 180, 0.62);
+}
+
+/* the picture inside stays upright while the stroke leans */
+.upright {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(2.251 * var(--t));
+  height: calc(3.5795 * var(--t));
+  overflow: hidden;
+  transform: translate(-50%, -50%) rotate(25.87deg) scale(1.008);
+  /* its own layer: Safari's engine draws a picture that arrives in pieces wrongly inside a turned one */
+  will-change: transform;
+}
+
+.upright::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(157deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0));
+}
+
+/* This clip lies on its side in the film, rows and columns swapped, so the
+   picture is turned back here. The numbers are its place in the film. */
+.upright img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(7.1032 * var(--t));
+  height: calc(4.602 * var(--t));
+  max-width: none;
+  transform-origin: 0 0;
+  transform: translate(-33.099%, -50%) matrix(0, 1, 1, 0, 0, 0);
+}
+
+/* the same question is asked in HomeHero.tsx */
+@media (min-width: 1024px) and (min-height: 600px) and (min-resolution: 1.2dppx), (min-width: 1800px) {
+  .upright img {
+    width: calc(9.734 * var(--t));
+    height: calc(5.516 * var(--t));
+    transform: translate(-33.333%, -55.882%) matrix(0, 1, 1, 0, 0, 0);
+  }
+}
+
+.hero:not([data-look='wait']) .opener {
+  visibility: hidden;
+}
+
+/* ── the words ─────────────────────────────────────────────────────────── */
+
+.copy {
+  grid-area: 3 / 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  /* on a tall phone everything ends above the chat buttons */
+  padding: 0 var(--pad) calc(var(--tall) * 82);
+}
+
+.story {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0s 0.24s;
+}
+
+.story[data-on='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.word {
+  height: 1.16em;
+  margin-left: -0.05em;
+  font-size: max(46px, 68 * var(--u));
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.label {
+  display: block;
+  font-size: clamp(13.5px, 15 * var(--u), 20px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--violet);
+}
+
+.title {
+  margin: calc(5 * var(--u)) 0 0 -0.035em;
+  font-size: max(34px, 46 * var(--u));
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+/* each line of a title rises out of its own box */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.line > span {
+  display: block;
+  transform: translateY(112%);
+  transition: transform 0s 0.24s;
+}
+
+.text {
+  max-width: 24em;
+  margin-top: calc(8 * var(--u));
+  font-size: clamp(15px, 17 * var(--u), 26px);
+  line-height: 1.52;
+  color: var(--soft);
+}
+
+.actions {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: clamp(12px, 21 * var(--u), 34px);
+}
+
+.rise {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0s 0.24s, transform 0s 0.24s;
+}
+
+.story[data-on='true'] .rise,
+.story[data-on='true'] .line > span {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+  transition-delay: calc(var(--late, 260ms) + var(--i) * 85ms);
+}
+
+.row {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px clamp(18px, 22 * var(--u), 34px);
+  padding-right: var(--clear);
+  transition: opacity 0.2s ease, transform 0.35s var(--ease-out-expo), visibility 0s;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: clamp(13px, 16 * var(--u), 22px) clamp(min(22px, 6vw), 24 * var(--u), 36px);
+  border-radius: 99px;
+  background: #7c3aed;
+  box-shadow: 0 18px 40px -14px rgba(109, 40, 217, 0.55);
+  color: #fff;
+  font-size: clamp(15px, 16 * var(--u), 21px);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.18s var(--ease-out-expo), background-color 0.2s ease, box-shadow 0.3s ease;
+}
+
+.more {
+  position: relative;
+  padding-block: 8px;
+  color: #2b2140;
+  font-size: clamp(15px, 16 * var(--u), 21px);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.more::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: #cdb8f5;
+  transition: background-color 0.25s ease;
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    background: #6d28d9;
+    box-shadow: 0 22px 44px -14px rgba(109, 40, 217, 0.68);
+    transform: translateY(-1px);
+  }
+  .pill:hover:active {
+    transform: scale(0.97);
+  }
+  .more:hover::after {
+    background: #7c3aed;
+  }
+}
+
+.view :is(a, button, input):focus-visible {
+  outline: 3px solid rgba(124, 58, 237, 0.55);
+  outline-offset: 3px;
+}
+
+/* the message box takes the place of the buttons */
+.ask {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  width: calc(100% - var(--clear));
+  max-width: 560px;
+  min-height: 56px;
+  padding: 5px;
+  border: 1px solid #e0d2fa;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 16px 44px -12px rgba(55, 20, 90, 0.26);
+  opacity: 0;
+  visibility: hidden;
+  transform: scaleX(0.72);
+  transform-origin: 0 50%;
+  transition: opacity 0.18s ease, transform 0.3s var(--ease-out-expo), visibility 0s 0.18s;
+}
+
+.actions[data-asking='true'] .ask {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.22s ease, transform 0.45s var(--ease-out-expo), visibility 0s;
+}
+
+.actions[data-asking='true'] .row {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+}
+
+.ask input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 8px 10px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--ink);
+  /* smaller text would make iPhones zoom in */
+  font: 500 16px / 1.4 var(--font-inter), system-ui, sans-serif;
+}
+
+.ask input:focus-visible {
+  outline: none;
+}
+
+.ask:focus-within {
+  border-color: #a78bfa;
+  box-shadow: 0 16px 44px -12px rgba(55, 20, 90, 0.26), 0 0 0 4px rgba(167, 139, 250, 0.25);
+}
+
+.ask input::placeholder {
+  color: #6b6480;
+  opacity: 1;
+}
+
+.send {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 99px;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background-color 0.2s ease;
+}
+
+.send:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 479px) {
+  .send {
+    width: 46px;
+    padding: 0;
+  }
+  .send span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ── the strip along the foot ──────────────────────────────────────────── */
+
+.strip {
+  /* from the top of a tab to its bar */
+  --tap: 20px;
+  grid-area: 5 / 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  align-items: start;
+  gap: 7px;
+  /* the last bar stops before the chat button */
+  padding: 0 92px 6px var(--pad);
+  opacity: 0;
+  transition: opacity 0.9s ease 0.5s;
+}
+
+.strip[data-on='true'] {
+  opacity: 1;
+}
+
+.tab {
+  min-width: 0;
+  padding: var(--tap) 0;
+  color: #5f5876;
+  font-size: clamp(13px, 15 * var(--u), 21px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.bar {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #cdc1e4;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #00b4bd, #4474e3, #7840cf);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tab {
+  text-wrap: balance;
+}
+
+.name small {
+  display: block;
+  margin-bottom: 1px;
+  color: #5d5672;
+  font-size: 0.92em;
+  font-weight: 500;
+}
+
+.tab[aria-current] {
+  color: var(--ink);
+}
+
+.tab[aria-current] small {
+  color: var(--violet);
+}
+
+.tab[aria-current] .bar {
+  background: #b5a2dd;
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  /* its sign stands level with the bars */
+  margin-top: calc(var(--tap) - 20.25px);
+  border-radius: 99px;
+  color: #5f5876;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.pause:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab .bar,
+  .tab {
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .tab:hover {
+    color: var(--ink);
+  }
+  .tab:hover .bar {
+    background: #b9a7dc;
+  }
+  .pause:hover {
+    background: rgba(124, 58, 237, 0.1);
+    color: var(--violet);
+  }
+}
+
+/* tablets held upright: the words end long before the chat buttons, and the names have room */
+@media (min-width: 600px) {
+  .view {
+    --clear: 0px;
+  }
+  .copy {
+    padding-bottom: calc(10 * var(--u));
+  }
+}
+
+/* the logo in the menu bar is larger from here on, see Logo */
+@media (min-width: 640px) {
+  .view {
+    --menu: 100px;
+  }
+}
+
+@media (min-width: 700px) {
+  .strip {
+    --tap: 14px;
+    gap: 16px;
+    padding-bottom: 14px;
+  }
+  .tab {
+    font-size: 14.5px;
+  }
+  .name {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    margin-top: 12px;
+  }
+  .name small {
+    display: none;
+  }
+}
+
+/* ── the first screen, side by side ────────────────────────────────────── */
+
+@media (min-aspect-ratio: 11/10) and (min-width: 540px) {
+  .ground {
+    background:
+      radial-gradient(circle max(55vw, 55vh) at 62% calc(-5 * var(--vh)), rgba(68, 116, 227, 0.15), rgba(68, 116, 227, 0.063) 45%, rgba(68, 116, 227, 0)),
+      radial-gradient(circle max(50vw, 50vh) at -2% calc(100 * var(--vh)), rgba(0, 180, 189, 0.17), rgba(0, 180, 189, 0.071) 45%, rgba(0, 180, 189, 0)),
+      radial-gradient(circle max(60vw, 60vh) at 102% calc(75 * var(--vh)), rgba(124, 58, 237, 0.2), rgba(124, 58, 237, 0.084) 45%, rgba(124, 58, 237, 0)),
+      linear-gradient(118deg, #fff, #f6f2fd);
+  }
+
+  .view {
+    --u: min(100vw / 1440, 100 * var(--vh) / 900, 2.1px);
+    --pad: max(24px, 80 * var(--u));
+    --clear: 0px;
+    /* on very wide screens the picture stays together in the middle */
+    --side: max(var(--pad), (100vw - 188 * var(--vh)) / 2);
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    grid-template-rows: var(--menu) minmax(0, 1fr) auto;
+    padding-inline: var(--side);
+  }
+
+  .room {
+    grid-area: 2 / 2;
+    margin: calc(6 * var(--u)) calc(-30 * var(--u)) calc(4 * var(--u)) 0;
+  }
+
+  .copy {
+    grid-area: 2 / 1;
+    align-items: center;
+    padding: 0 0 calc(20 * var(--u));
+  }
+
+  .word {
+    font-size: max(44px, 120 * var(--u));
+  }
+
+  .label {
+    font-size: clamp(13px, 15 * var(--u), 24px);
+  }
+
+  .title {
+    margin-top: calc(13 * var(--u));
+    font-size: max(31px, 80 * var(--u));
+  }
+
+  .text {
+    margin-top: calc(16 * var(--u));
+    font-size: clamp(14px, 19 * var(--u), 34px);
+    line-height: 1.6;
+  }
+
+  .word + .text {
+    margin-top: calc(14 * var(--u));
+  }
+
+  .actions {
+    margin-top: clamp(12px, 33 * var(--u), 60px);
+  }
+
+  .row {
+    gap: 2px clamp(16px, 28 * var(--u), 52px);
+  }
+
+  .pill,
+  .more {
+    font-size: clamp(14.5px, 16 * var(--u), 28px);
+  }
+
+  .pill {
+    min-height: 44px;
+    padding: clamp(11px, 18 * var(--u), 34px) clamp(20px, 30 * var(--u), 56px);
+  }
+
+  .strip {
+    --tap: 14px;
+    grid-area: 3 / 1 / auto / span 2;
+    gap: max(10px, 28 * var(--u));
+    padding: 0 max(0px, 100px - var(--side)) max(4px, 20 * var(--u)) 0;
+  }
+
+  .tab {
+    font-size: clamp(13px, 15 * var(--u), 26px);
+    line-height: 1.45;
+  }
+
+  .bar {
+    height: max(3px, 3 * var(--u));
+  }
+
+  .name {
+    margin-top: calc(14 * var(--u));
+  }
+}
+
+@media (min-aspect-ratio: 11/10) and (min-width: 1000px) and (min-height: 520px) {
+  .name small {
+    display: block;
+  }
+}
+
+/* a phone held sideways: more room for the words, bars without names */
+@media (min-aspect-ratio: 11/10) and (min-width: 540px) and (max-width: 899px) {
+  .view {
+    --pad: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .text {
+    /* the stories stand a little further left here, clear of the chat buttons */
+    margin-right: 22px;
+  }
+  .pill {
+    padding-inline: 18px;
+  }
+}
+
+@media (min-aspect-ratio: 11/10) and (min-width: 540px) and (max-height: 480px) {
+  /* the menu bar is thinner here too, see Navbar */
+  .view {
+    --menu: 72px;
+  }
+}
+
+@media (min-aspect-ratio: 11/10) and (max-height: 519px), (min-aspect-ratio: 11/10) and (max-width: 899px) {
+  .strip {
+    --tap: 12px;
+  }
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .text {
+    line-height: 1.45;
+  }
+}
+
+/* ── if the scripts are late, the words and a still logo come without them ─ */
+
+.room::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  opacity: 0;
+}
+
+/* the picture is named in the animation, so it is only loaded when it is needed */
+.hero[data-look='wait'] .room::before {
+  animation: logo 0.7s 2.6s ease forwards;
+}
+
+.hero[data-late='true'] .canvas {
+  animation: appear 0.5s ease both;
+}
+
+@keyframes logo {
+  1% {
+    opacity: 0;
+    background: url('/hero/still-1-small.webp') center / contain no-repeat;
+  }
+  to {
+    opacity: 1;
+    background: url('/hero/still-1-small.webp') center / contain no-repeat;
+  }
+}
+
+.hero[data-look='wait'] .story[data-first] {
+  animation: appear 0.01s 2.6s both;
+}
+
+.hero[data-look='wait'] .story[data-first] :is(.rise, .line > span) {
+  animation: settle 0.9s calc(2.6s + var(--i) * 85ms) var(--ease-out-expo) both;
+}
+
+.hero[data-look='wait'] .opener {
+  animation: vanish 0.6s 2.5s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes settle {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opener,
+  .room::before {
+    display: none;
+  }
+  .hero[data-look='wait'] .story[data-first],
+  .hero[data-look='wait'] .story[data-first] :is(.rise, .line > span) {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    animation: none;
+  }
+  .strip,
+  .still {
+    opacity: 1;
+    animation: none;
+  }
+  .story[data-on='true'] :is(.rise, .line > span) {
+    transition: none;
+  }
+}
