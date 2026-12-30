@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       updated="30 December 2026"
       inShort={[
         'We use your details to answer you and to do the work you ask for. We don’t sell them.',
-        'The contact form opens WhatsApp or your email. Nothing reaches us until you press send there.',
+        'The contact form and the early access box open WhatsApp or your email. Nothing reaches us until you press send there.',
         'This website sets no cookies and has no advertising or visitor tracking.',
       ]}
     >
@@ -46,9 +46,10 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Your enquiry.</strong> The contact form asks for your name, your email address and
-          your message and, if you like, your phone number and the service you need. The form, and the
-          box at the top of the home page, open WhatsApp with your message already written. You can
-          also send the form by email. We receive it only when you press send there.
+          your message and, if you like, your phone number and the service you need. The “Get Early
+          Access” box on our Services page asks for your email address. Both open WhatsApp with your
+          message already written, or your email if you prefer. The box at the top of the home page
+          opens WhatsApp too. We receive your message only when you press send there.
         </li>
         <li>
           <strong>Your messages and calls.</strong> When you contact us by WhatsApp, email, phone or
@@ -73,6 +74,7 @@ export default function PrivacyPage() {
       <h2>What we use it for</h2>
       <ul>
         <li>To answer you and prepare quotes.</li>
+        <li>To tell you when our analytics platform launches, if you asked for early access.</li>
         <li>To do the work you ask us for, and to keep proper records of it.</li>
         <li>To manage the guest list of an event you register for.</li>
         <li>To meet our legal duties.</li>

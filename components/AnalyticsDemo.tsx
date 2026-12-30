@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useCallback, useState, useRef } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { BarChart3, Users, TrendingUp, Sparkles, ChevronRight, CheckCircle, Send } from 'lucide-react'
 
@@ -162,7 +163,9 @@ function MiniBarChart({ data, color }: { data: { label: string; value: number; s
 
 /* ─── Main component ─────────────────────────────────────── */
 export default function AnalyticsDemo() {
-  const ref = useRef<HTMLDivElement>(null)
+  // On the whole section, not its heading: a phone that reloads the page after a
+  // visit to WhatsApp lands below the heading, and all of this would stay invisible
+  const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   const [selected, setSelected] = useState<string | null>(null)
@@ -170,7 +173,7 @@ export default function AnalyticsDemo() {
   const [phase, setPhase] = useState<'idle' | 'thinking' | 'result'>('idle')
   const [result, setResult] = useState<MockResult | null>(null)
   const [email, setEmail] = useState('')
-  const [emailSent, setEmailSent] = useState(false)
+  const [handOff, setHandOff] = useState<{ whatsapp: string; email: string } | null>(null)
 
   const activeDataset = datasets.find((d) => d.id === selected)
 
@@ -185,14 +188,26 @@ export default function AnalyticsDemo() {
     }, 2200)
   }
 
+  // Works like the contact form: the request opens in WhatsApp already written,
+  // and reaches us once the visitor presses send over there. Email stays as the
+  // way through for anyone without WhatsApp.
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) return
-    setEmailSent(true)
+    const request = `Hello WeThink, please add me to the early access list for WeThink AI Analytics.\n\nEmail: ${email}`
+    const whatsapp = `https://wa.me/971503125078?text=${encodeURIComponent(request)}`
+
+    window.open(whatsapp, '_blank', 'noopener,noreferrer')
+    setHandOff({
+      whatsapp,
+      email: `mailto:info@wethink.ae?subject=${encodeURIComponent('Early access to WeThink AI Analytics')}&body=${encodeURIComponent(request)}`,
+    })
   }
 
+  // The next step takes the form's place, so keyboards and screen readers follow it there
+  const focusPanel = useCallback((panel: HTMLDivElement | null) => panel?.focus({ preventScroll: true }), [])
+
   return (
-    <section id="ai-demo" className="section-padding relative overflow-hidden">
+    <section id="ai-demo" ref={ref} className="section-padding relative overflow-hidden">
       <div className="absolute inset-0" style={{ background: 'var(--bg)' }} />
       <div className="orb w-[500px] h-[500px] bg-violet-400 opacity-20 top-[-100px] right-[-150px] pointer-events-none" />
       <div className="orb w-[400px] h-[400px] bg-sky-300 opacity-15 bottom-[-100px] left-[-100px] pointer-events-none" />
@@ -201,7 +216,7 @@ export default function AnalyticsDemo() {
       <div className="relative max-w-7xl mx-auto px-6">
 
         {/* Header */}
-        <div ref={ref} className="text-center mb-14">
+        <div className="text-center mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -490,43 +505,79 @@ export default function AnalyticsDemo() {
                 </p>
 
                 <AnimatePresence mode="wait">
-                  {!emailSent ? (
+                  {!handOff ? (
                     <motion.form
                       key="form"
                       initial={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       onSubmit={handleEmailSubmit}
-                      className="flex flex-col sm:flex-row gap-3"
+                      className="flex flex-col sm:flex-row sm:flex-wrap gap-3"
                     >
                       <input
                         type="email"
                         required
+                        aria-label="Your email address"
+                        autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="your@email.com"
-                        className="flex-1 px-4 py-3 rounded-xl text-sm bg-white/10 text-white placeholder-violet-300 border border-white/20 focus:border-white/50 focus:outline-none backdrop-blur-sm"
+                        className="min-w-0 flex-1 px-4 py-3 rounded-xl text-base sm:text-sm bg-white/10 text-white placeholder-violet-100 border border-white/20 focus:border-white/50 focus:outline-none backdrop-blur-sm"
                       />
                       <button
                         type="submit"
-                        className="flex items-center justify-center gap-2 px-6 py-3 bg-violet-600 text-white rounded-xl text-sm font-bold hover:bg-violet-500 transition-colors flex-shrink-0"
+                        className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-violet-700 rounded-xl text-sm font-bold hover:bg-violet-50 transition-colors flex-shrink-0"
                       >
                         Get Early Access
                         <Send size={14} />
                       </button>
+                      <p className="text-xs text-violet-50 sm:basis-full">
+                        We use your email only to tell you about the launch. See our{' '}
+                        <Link href="/privacy" className="font-medium text-white underline underline-offset-2">
+                          Privacy Policy
+                        </Link>
+                        .
+                      </p>
                     </motion.form>
                   ) : (
                     <motion.div
-                      key="success"
+                      key="whatsapp"
+                      ref={focusPanel}
+                      tabIndex={-1}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="flex items-center gap-3 text-white"
+                      exit={{ opacity: 0 }}
+                      className="flex items-start gap-3 text-white outline-none"
                     >
-                      <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
-                        <CheckCircle size={16} className="text-white" />
+                      <div className="hidden h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/20 sm:flex">
+                        <Send size={16} className="text-white" />
                       </div>
                       <div>
-                        <p className="font-bold text-sm">You&apos;re on the list!</p>
-                        <p className="text-violet-50 text-xs">We&apos;ll reach out as soon as the platform launches.</p>
+                        <p className="text-lg font-bold leading-snug sm:leading-9">Now press send in WhatsApp</p>
+                        <p className="mt-1 text-sm leading-relaxed text-violet-50">
+                          Your request is written out and waiting there. Once you send it, you&apos;re on the list, and
+                          we&apos;ll reach out as soon as the platform launches.
+                        </p>
+                        <a
+                          href={handOff.whatsapp}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-5 inline-flex rounded-xl bg-white px-6 py-3 text-sm font-bold text-violet-700 transition-colors hover:bg-violet-50"
+                        >
+                          Open WhatsApp
+                        </a>
+                        <p className="mt-4 text-sm text-violet-50">
+                          No WhatsApp?{' '}
+                          <a href={handOff.email} className="font-semibold text-white underline underline-offset-4">
+                            Send it by email
+                          </a>
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setHandOff(null)}
+                          className="mt-2 text-sm text-violet-50 underline underline-offset-4"
+                        >
+                          Change my email
+                        </button>
                       </div>
                     </motion.div>
                   )}
