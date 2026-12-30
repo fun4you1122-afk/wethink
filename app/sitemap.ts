@@ -1,36 +1,51 @@
 import type { MetadataRoute } from 'next'
-import { SERVICES } from '@/content/services'
-import { WORK } from '@/content/work'
-import { POSTS } from '@/content/insights'
-import { LANGS, href } from '@/lib/i18n'
 
-const BASE = 'https://www.wethink.ae'
-
-/** Every page, in both languages, each pointing at its counterpart. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    '/',
-    '/services',
-    ...SERVICES.map((s) => `/services/${s.slug}`),
-    '/work',
-    ...WORK.map((w) => `/work/${w.slug}`),
-    '/about',
-    '/blog',
-    ...POSTS.map((p) => `/blog/${p.slug}`),
-    '/contact',
-    '/company-profile',
+  return [
+    {
+      url: 'https://www.wethink.ae',
+      changeFrequency: 'monthly',
+      priority: 1,
+    },
+    {
+      url: 'https://www.wethink.ae/services',
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: 'https://www.wethink.ae/work',
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: 'https://www.wethink.ae/about',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://www.wethink.ae/company-profile',
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: 'https://www.wethink.ae/blog',
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+    {
+      url: 'https://www.wethink.ae/card',
+      changeFrequency: 'yearly',
+      priority: 0.5,
+    },
+    {
+      url: 'https://www.wethink.ae/embassy',
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: 'https://www.wethink.ae/embassy/programme',
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    },
   ]
-
-  return paths.flatMap((path) =>
-    LANGS.map((lang) => ({
-      url: `${BASE}${href(path, lang)}`,
-      changeFrequency: 'monthly' as const,
-      priority: path === '/' ? 1 : 0.7,
-      alternates: {
-        languages: Object.fromEntries(
-          LANGS.map((l) => [l === 'en' ? 'en-AE' : 'ar-AE', `${BASE}${href(path, l)}`]),
-        ),
-      },
-    })),
-  )
 }

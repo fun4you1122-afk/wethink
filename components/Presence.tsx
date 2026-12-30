@@ -1,198 +1,240 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useMotionTemplate, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { ArrowUpRight, Pause, Play } from 'lucide-react'
+import { InstagramFilm } from '@/components/marhaba/LightDialog'
+import { POSTS } from '@/components/marhaba/content'
+import { Tilt } from '@/components/marhaba/motion'
 
 /*
-  ADMIN GUIDE — how to bring this section back:
+  ADMIN GUIDE — how to add an event:
 
-  The list below is empty on purpose. It used to hold stock footage captioned as
-  events we had attended. The section stays off the page until there is at least
-  one real entry, so only our own photos and videos belong here.
+  This section once held stock footage captioned as events we had attended, so
+  only our own photos and videos belong here, or a film the host published.
 
-  1. Drop your photo/video files into  public/presence/
-     (e.g. public/presence/marhaba-thailand.jpg, or an .mp4)
-  2. Add an entry to ITEMS for each one, for example:
-       {
-         type: 'image',
-         src: '/presence/marhaba-thailand.jpg',
-         title: 'Marhaba Thailand',
-         kind: 'Exhibition',
-         location: 'Reem Mall, Abu Dhabi',
-         date: 'Sep 2026',
-         wide: true,
-       },
-     `type` is 'image' or 'video', and `wide` spans two columns on desktop.
-  Videos autoplay muted immediately (no click needed) and show a play badge.
+  1. Drop the files into  public/presence/
+     A still (.jpg) is always needed. A short silent loop (.mp4) is optional.
+  2. Add an entry to EVENTS, newest first. `video` plays muted while its card is
+     on screen. `post` links to the original on Instagram. `film: true` plays
+     that post in a window on this page instead, for films other people made.
+  With no entries the section leaves the page by itself.
 */
 
-type MediaItem = {
-  type: 'image' | 'video'
-  src: string
+type EventItem = {
   title: string
-  kind: 'Conference' | 'Workshop' | 'Exhibition' | 'Meetup' | 'Panel'
-  location: string
+  kind: 'Festival' | 'Exhibition' | 'Panel' | 'Conference' | 'Workshop' | 'Meetup'
+  place: string
   date: string
-  wide?: boolean // spans 2 columns on desktop
+  image: string
+  alt: string
+  video?: string
+  post: string
+  film?: boolean
+  credit?: string
 }
 
-const ITEMS: MediaItem[] = []
+const EVENTS: EventItem[] = [
+  {
+    title: 'AI Everything Abu Dhabi',
+    kind: 'Exhibition',
+    place: 'ADNEC Centre, Abu Dhabi',
+    date: '6 October 2026',
+    image: '/presence/ai-everything.jpg',
+    alt: 'Speaking beside the large Ai sign at the entrance to the exhibition',
+    video: '/presence/ai-everything.mp4',
+    post: POSTS.aiEverything,
+  },
+  {
+    title: 'Marhaba Thailand',
+    kind: 'Festival',
+    place: 'Reem Mall, Abu Dhabi',
+    date: '11 and 12 September 2026',
+    image: '/marhaba/partners-wall.webp',
+    alt: 'The festival’s partners’ wall, with the WeThink logo beside Amazing Thailand, PTT and PTTEP',
+    post: POSTS.film,
+    film: true,
+    credit: 'Film by the Royal Thai Embassy, Abu Dhabi',
+  },
+  {
+    title: 'Women, Wealth & Ownership',
+    kind: 'Panel',
+    place: 'Hub71, Abu Dhabi',
+    date: '21 August 2026',
+    image: '/presence/women-wealth-ownership.jpg',
+    alt: 'Four speakers on stage in front of the panel’s title slide',
+    video: '/presence/women-wealth-ownership.mp4',
+    post: POSTS.womensDay,
+  },
+]
 
-const KIND_COLORS: Record<MediaItem['kind'], string> = {
-  Conference: '#A78BFA',
-  Workshop: '#34D399',
-  Exhibition: '#FB923C',
-  Meetup: '#38BDF8',
-  Panel: '#F472B6',
+/** text and ground for each kind, all readable on the light card */
+const KIND: Record<EventItem['kind'], [string, string]> = {
+  Festival: ['#03606D', '#DDF3F5'],
+  Exhibition: ['#6D28D9', '#EFE7FD'],
+  Panel: ['#9D174D', '#FCE4EE'],
+  Conference: ['#1D4ED8', '#E2EAFD'],
+  Workshop: ['#047857', '#DDF5EA'],
+  Meetup: ['#9A5B00', '#FDF0D5'],
 }
 
-function PlayPauseButton({ playing, onToggle }: { playing: boolean; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-label={playing ? 'Pause video' : 'Play video'}
-      className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm border border-white/20 transition-colors hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
-    >
-      {playing ? (
-        <svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true">
-          <path d="M1.5 1h3v12h-3V1zm6 0h3v12h-3V1z" fill="white" />
-        </svg>
-      ) : (
-        <svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true">
-          <path d="M1 1.5v11l10-5.5L1 1.5z" fill="white" />
-        </svg>
-      )}
-    </button>
-  )
-}
-
-function MediaCard({ item, index }: { item: MediaItem; index: number }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const cardRef = useRef<HTMLDivElement>(null)
-  const [failed, setFailed] = useState(false)
+/** A muted loop that plays only while it can be seen, and stays paused if asked. */
+function Loop({ item }: { item: EventItem }) {
+  const video = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
-  const userPausedRef = useRef(false)
-  const accent = KIND_COLORS[item.kind]
-  const hasMedia = item.src !== '' && !failed
+  const held = useRef(false)
 
-  // Play only while the card is on screen (and the user hasn't paused it)
   useEffect(() => {
-    const card = cardRef.current
-    const video = videoRef.current
-    if (!card || !video || item.type !== 'video' || !hasMedia) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = video.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) held.current = true
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !held.current) el.play().catch(() => {})
+        else el.pause()
+      },
+      { threshold: 0.35 },
+    )
+    watch.observe(el)
+    return () => watch.disconnect()
+  }, [])
 
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !userPausedRef.current) {
-        video.play().then(() => setPlaying(true)).catch(() => {})
-      } else {
-        video.pause()
-        setPlaying(false)
-      }
-    })
-    io.observe(card)
-    return () => io.disconnect()
-  }, [item.type, hasMedia])
-
-  const togglePlay = () => {
-    const video = videoRef.current
-    if (!video) return
-    if (video.paused) {
-      userPausedRef.current = false
-      video.play().then(() => setPlaying(true)).catch(() => {})
-    } else {
-      userPausedRef.current = true
-      video.pause()
-      setPlaying(false)
-    }
+  const toggle = () => {
+    const el = video.current
+    if (!el) return
+    held.current = !el.paused
+    if (el.paused) el.play().catch(() => {})
+    else el.pause()
   }
 
   return (
-    <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`group relative overflow-hidden rounded-2xl min-h-[260px] ${item.wide ? 'md:col-span-2' : ''}`}
-      style={{ background: '#0A0A14', border: '1px solid rgba(124,58,237,0.15)' }}
-    >
-      {/* Media layer */}
-      {hasMedia ? (
-        item.type === 'video' ? (
-          <video
-            ref={videoRef}
-            src={item.src}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            onError={() => setFailed(true)}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        ) : (
-          <img
-            src={item.src}
-            alt={item.title}
-            onError={() => setFailed(true)}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        )
-      ) : (
-        /* Placeholder tile until the admin adds media */
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `radial-gradient(ellipse at 30% 20%, ${accent}18 0%, transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(124,58,237,0.12) 0%, transparent 60%)`,
-          }}
+    <>
+      <video
+        ref={video}
+        src={item.video}
+        poster={item.image}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={item.alt}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={`${playing ? 'Pause' : 'Play'} the ${item.title} video`}
+        className="absolute bottom-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white bg-white/90 shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95"
+        style={{ color: 'var(--primary)' }}
+      >
+        {playing ? <Pause className="h-4 w-4 fill-current" /> : <Play className="ml-0.5 h-4 w-4 fill-current" />}
+      </button>
+    </>
+  )
+}
+
+function EventCard({
+  item,
+  index,
+  progress,
+  onFilm,
+}: {
+  item: EventItem
+  index: number
+  progress: MotionValue<number>
+  onFilm: () => void
+}) {
+  // on wide screens the three columns travel at their own speeds
+  const reach = [34, 92, 58][index % 3]
+  const travel = useTransform(progress, [0, 1], [reach, -reach])
+  const y = useMotionTemplate`calc(var(--drift) * ${travel}px)`
+  const [ink, ground] = KIND[item.kind]
+
+  return (
+    <motion.li className="w-[78vw] max-w-[330px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink" style={{ y }}>
+      <Tilt className="h-full" max={5}>
+        <article
+          className="flex h-full flex-col rounded-[1.75rem] border bg-white p-3"
+          style={{ borderColor: 'rgba(124,58,237,0.14)', boxShadow: '0 24px 60px rgba(76,29,149,0.11)' }}
         >
-          <div className="absolute inset-0 flex items-center justify-center">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" style={{ opacity: 0.25 }}>
-              {item.type === 'video' ? (
-                <path d="M4 5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-3.5l4 3v-9l-4 3V7a2 2 0 00-2-2H4z" fill={accent} />
-              ) : (
-                <path d="M4 4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2H4zm4 4a2 2 0 110 4 2 2 0 010-4zm-4 10l5-6 3.5 4L15 12l5 6H4z" fill={accent} />
-              )}
-            </svg>
+          <div className="relative overflow-hidden rounded-[1.15rem]" style={{ aspectRatio: '3 / 4', background: ground }}>
+            {item.video ? (
+              <Loop item={item} />
+            ) : (
+              <img src={item.image} alt={item.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            )}
+            {item.film && (
+              <button
+                type="button"
+                onClick={onFilm}
+                aria-label={`Play the ${item.title} film`}
+                className="group absolute inset-0 flex items-center justify-center"
+              >
+                <span
+                  className="flex h-[72px] w-[72px] items-center justify-center rounded-full border-4 border-white text-white transition-transform duration-300 group-hover:scale-110"
+                  style={{ background: 'var(--primary)', boxShadow: '0 18px 40px rgba(76,29,149,0.36)' }}
+                >
+                  <Play className="ml-1 h-7 w-7 fill-current" />
+                </span>
+              </button>
+            )}
           </div>
-        </div>
-      )}
 
-      {item.type === 'video' && hasMedia && <PlayPauseButton playing={playing} onToggle={togglePlay} />}
-
-      {/* Gradient for caption legibility */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-
-      {/* Caption */}
-      <div className="absolute inset-x-0 bottom-0 p-5">
-        <span
-          className="text-[10px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full"
-          style={{ background: `${accent}22`, color: accent, border: `1px solid ${accent}40` }}
-        >
-          {item.kind}
-        </span>
-        <h3 className="mt-2.5 text-white font-bold text-lg leading-snug">{item.title}</h3>
-        <p className="mt-1 text-sm text-white/60">
-          {item.location} · {item.date}
-        </p>
-      </div>
-    </motion.div>
+          <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+            <span
+              className="self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em]"
+              style={{ color: ink, background: ground }}
+            >
+              {item.kind}
+            </span>
+            <h3 className="mt-3 text-xl font-bold leading-snug" style={{ color: 'var(--text)' }}>
+              {item.title}
+            </h3>
+            <p className="mt-1.5 text-[15px] leading-snug" style={{ color: 'var(--text-muted)' }}>
+              {item.place}
+              <br />
+              {item.date}
+            </p>
+            {item.film ? (
+              <p className="mt-4 text-[13.5px]" style={{ color: 'var(--text-muted)' }}>
+                {item.credit}
+              </p>
+            ) : (
+              <a
+                href={item.post}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-[32px] items-center gap-1 self-start text-[14px] font-semibold no-underline hover:underline"
+                style={{ color: 'var(--primary)' }}
+              >
+                Watch with sound on Instagram
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
+          </div>
+        </article>
+      </Tilt>
+    </motion.li>
   )
 }
 
 export default function Presence() {
   const headingRef = useRef<HTMLDivElement>(null)
   const inView = useInView(headingRef, { once: true, margin: '-80px' })
+  const row = useRef<HTMLUListElement>(null)
+  const { scrollYProgress } = useScroll({ target: row, offset: ['start end', 'end start'] })
+  const [film, setFilm] = useState<EventItem | null>(null)
 
-  if (ITEMS.length === 0) return null
+  if (EVENTS.length === 0) return null
 
   return (
-    <section id="presence" className="section-padding relative overflow-hidden">
+    <section id="presence" className="section-padding relative overflow-hidden" style={{ background: 'var(--bg)' }}>
       <div className="orb w-[450px] h-[450px] bg-violet-900/20 opacity-25 top-[-80px] left-[-180px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">
-        <div ref={headingRef} className="text-center mb-14">
+        <div ref={headingRef} className="text-center mb-14 md:mb-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -208,19 +250,30 @@ export default function Presence() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 text-text-muted text-lg max-w-2xl mx-auto"
+            className="mt-4 text-lg max-w-2xl mx-auto"
+            style={{ color: 'var(--text-muted)' }}
           >
-            From exhibitions and conferences to hands-on workshops — we show up, share, and build
-            alongside the UAE tech community.
+            Festivals, exhibitions and panels around Abu Dhabi.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {ITEMS.map((item, i) => (
-            <MediaCard key={item.title} item={item} index={i} />
+        <ul
+          ref={row}
+          className="presence-row -mx-6 flex list-none snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-12 md:mx-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:px-0 md:pb-24"
+        >
+          {EVENTS.map((item, i) => (
+            <EventCard key={item.title} item={item} index={i} progress={scrollYProgress} onFilm={() => setFilm(item)} />
           ))}
-        </div>
+        </ul>
       </div>
+
+      <InstagramFilm
+        open={film !== null}
+        onClose={() => setFilm(null)}
+        url={film?.post ?? POSTS.film}
+        title={film ? `${film.title}, ${film.date}` : ''}
+        credit={film?.credit ?? ''}
+      />
     </section>
   )
 }

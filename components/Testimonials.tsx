@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Users, Calendar, ShieldCheck, Clock, Cloud, BarChart3, Award, CheckCircle } from 'lucide-react'
 import { TestimonialStack, Testimonial } from '@/components/ui/glass-testimonial-swiper'
+import AmbassadorLetter from '@/components/marhaba/AmbassadorLetter'
 
 const TESTIMONIALS: Testimonial[] = [
   {
@@ -92,16 +93,18 @@ export default function Testimonials() {
               </motion.span>
             ))}
           </h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-4 text-sm uppercase tracking-widest"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            Drag or tap dots to explore
-          </motion.p>
         </div>
+      </div>
+
+      <AmbassadorLetter />
+
+      <div className="relative max-w-4xl mx-auto px-6 mt-24">
+        <p
+          className="mb-10 text-center text-sm uppercase tracking-widest"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Drag or tap dots to explore
+        </p>
 
         {/* Card stack */}
         <motion.div
