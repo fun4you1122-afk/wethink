@@ -33,6 +33,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: 'https://www.wethink.ae/privacy',
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: 'https://www.wethink.ae/terms',
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: 'https://www.wethink.ae/cookies',
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
       url: 'https://www.wethink.ae/card',
       changeFrequency: 'yearly',
       priority: 0.5,

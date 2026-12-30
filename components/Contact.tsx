@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, FormEvent } from 'react'
+import Link from 'next/link'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { PLAN_NAMES } from '@/lib/plans'
 import { SERVICE_TITLES } from '@/lib/services'
@@ -125,8 +126,8 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section-padding relative overflow-hidden">
-      <div className="orb w-[500px] h-[500px] bg-violet-900/25 opacity-40 top-[-100px] right-[-200px] pointer-events-none" />
-      <div className="orb w-[400px] h-[400px] bg-purple-900/20 opacity-30 bottom-[-150px] left-[-150px] pointer-events-none" />
+      <div className="orb w-[500px] h-[500px] bg-violet-400/25 opacity-40 top-[-100px] right-[-200px] pointer-events-none" />
+      <div className="orb w-[400px] h-[400px] bg-purple-300/20 opacity-30 bottom-[-150px] left-[-150px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">
         {/* Header */}
@@ -190,7 +191,7 @@ export default function Contact() {
                   whileHover={{ x: 4 }}
                   className="flex items-start gap-4 glass-card rounded-xl p-4 group transition-all hover:border-violet-500/30"
                 >
-                  <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-violet-600/20 text-violet-400 flex items-center justify-center group-hover:bg-violet-600/30 transition-colors">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-violet-600/15 text-violet-700 flex items-center justify-center group-hover:bg-violet-600/30 transition-colors">
                     {item.icon}
                   </span>
                   <div>
@@ -215,7 +216,7 @@ export default function Contact() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-10 h-10 glass rounded-xl flex items-center justify-center text-text-muted hover:text-violet-400 transition-colors"
+                    className="w-10 h-10 glass rounded-xl flex items-center justify-center text-text-muted hover:text-violet-700 transition-colors"
                     title={s.name}
                   >
                     <svg viewBox="0 0 24 24" className="w-4 h-4">{s.icon}</svg>
@@ -253,7 +254,7 @@ export default function Contact() {
                       transition={{ type: 'spring', stiffness: 200, delay: 0.1 }}
                       className="w-20 h-20 rounded-full bg-violet-600/20 border border-violet-500/40 flex items-center justify-center mb-6"
                     >
-                      <svg viewBox="0 0 24 24" className="w-9 h-9 text-violet-400" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" className="w-9 h-9 text-violet-600" aria-hidden="true">
                         {WHATSAPP_GLYPH}
                       </svg>
                     </motion.div>
@@ -292,7 +293,7 @@ export default function Contact() {
                       transition={{ type: 'spring', stiffness: 200, delay: 0.1 }}
                       className="w-20 h-20 rounded-full bg-violet-600/20 border border-violet-500/40 flex items-center justify-center mb-6"
                     >
-                      <svg viewBox="0 0 24 24" fill="none" className="w-10 h-10 text-violet-400">
+                      <svg viewBox="0 0 24 24" fill="none" className="w-10 h-10 text-violet-600">
                         <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </motion.div>
@@ -450,6 +451,13 @@ export default function Contact() {
                         </>
                       )}
                     </motion.button>
+                    <p className="text-center text-xs text-text-muted">
+                      We use these details only to answer you. See our{' '}
+                      <Link href="/privacy" className="font-medium text-violet-700 underline underline-offset-2">
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
                   </motion.form>
                 )}
               </AnimatePresence>
