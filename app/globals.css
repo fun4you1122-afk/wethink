@@ -102,6 +102,8 @@
 * { box-sizing: border-box; padding: 0; margin: 0; }
 
 html { scroll-behavior: smooth; }
+/* A page opened at a section goes straight to it. LandOnSection keeps it there. */
+html:has(:target) { scroll-behavior: auto; }
 
 body {
   background-color: var(--bg);
