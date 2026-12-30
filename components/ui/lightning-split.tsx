@@ -8,8 +8,8 @@ export const ELECTRIC_CONFIG = {
   timeClampSec: 0.05,
   svg: {
     strokes: {
-      outer: { width: 3, color: 'rgba(173,216,230,0.75)' },
-      mid: { width: 2.2, color: 'rgba(135,206,250,0.55)' },
+      outer: { width: 3, color: 'rgba(124,58,237,0.6)' },
+      mid: { width: 2.2, color: 'rgba(59,130,246,0.6)' },
       core: { width: 1.2, opacity: 0.95, color: 'white' },
     },
     glowBlur: 0.9,
@@ -22,6 +22,9 @@ export const ELECTRIC_CONFIG = {
   clipOffset: 25,
   amps: [0.4, -0.8, 0.6],
 } as const
+
+// where the edge stands when nobody touches it, in % of the width
+const REST = 60
 
 interface DiagonalSliderProps {
   leftComponent?: ReactNode
@@ -70,7 +73,9 @@ function ShaderCanvas({ className = '' }: { className?: string }) {
         float y=abs(intensity*-t+uv.y);
         float g=pow(y,0.14);
         vec3 col=vec3(2.0,2.1,2.3); col=col*-g+col; col=col*col; col=col*col;
-        gl_FragColor=vec4(col,dot(col,vec3(0.299,0.587,0.114)));
+        float power=dot(col,vec3(0.299,0.587,0.114));
+        vec3 halo=mix(vec3(0.49,0.23,0.93),vec3(0.16,0.45,0.96),0.5+0.5*sin(uv.x*5.0+iTime*0.6));
+        gl_FragColor=vec4(mix(halo,vec3(1.0),smoothstep(0.9,2.2,power)),pow(clamp(power,0.0,1.0),1.6));
       }
     `
 
@@ -105,7 +110,9 @@ function ShaderCanvas({ className = '' }: { className?: string }) {
       }
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
+      // one full-screen layer on a clear canvas: blending here would count the
+      // transparency twice and leave a grey edge on light panels
+      gl.disable(gl.BLEND)
       gl.useProgram(prog)
       gl.enableVertexAttribArray(posLoc)
       gl.bindBuffer(gl.ARRAY_BUFFER, buf)
@@ -117,11 +124,12 @@ function ShaderCanvas({ className = '' }: { className?: string }) {
     }
     // Run the shader only while the canvas is on screen
     let running = false
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !running) {
+    const io = new IntersectionObserver((entries) => {
+      const onScreen = entries[entries.length - 1].isIntersecting
+      if (onScreen && !running) {
         running = true
         animationFrameRef.current = requestAnimationFrame(render)
-      } else if (!entry.isIntersecting && running) {
+      } else if (!onScreen && running) {
         running = false
         cancelAnimationFrame(animationFrameRef.current)
       }
@@ -138,18 +146,24 @@ function ShaderCanvas({ className = '' }: { className?: string }) {
 
 export function Component({ leftComponent, rightComponent }: DiagonalSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const [position, setPosition] = useState(60)
-  const [displayPos, setDisplayPos] = useState(60)
+  const [position, setPosition] = useState(REST)
+  const [displayPos, setDisplayPos] = useState(REST)
   const [time, setTime] = useState(0)
   const [inView, setInView] = useState(false)
+  const [size, setSize] = useState({ width: 1920, height: 1080 })
 
   // Track section visibility so the arc animation only runs on screen
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
-    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting))
+    const io = new IntersectionObserver((entries) => setInView(entries[entries.length - 1].isIntersecting))
     io.observe(el)
-    return () => io.disconnect()
+    const ro = new ResizeObserver(() => setSize({ width: el.clientWidth, height: el.clientHeight }))
+    ro.observe(el)
+    return () => {
+      io.disconnect()
+      ro.disconnect()
+    }
   }, [])
 
   useEffect(() => {
@@ -166,25 +180,30 @@ export function Component({ leftComponent, rightComponent }: DiagonalSliderProps
     return () => cancelAnimationFrame(raf)
   }, [position, inView])
 
-  const revealFromX = (clientX: number) => {
-    if (!containerRef.current) return
-    const rect = containerRef.current.getBoundingClientRect()
-    const x = ((clientX - rect.left) / rect.width) * 100
-    setPosition(x < 50 ? 110 : 20)
+  // Left half opens the left panel, right half the right one
+  const sideAt = (clientX: number) => {
+    const rect = containerRef.current?.getBoundingClientRect()
+    return rect && clientX - rect.left < rect.width / 2 ? 110 : 20
   }
 
-  const handleMouseMove = (e: React.MouseEvent) => revealFromX(e.clientX)
-
-  // Touch devices have no hover — tap a side to reveal it, tap again to reset
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (position !== 60) {
-      setPosition(60)
-    } else if (e.touches[0]) {
-      revealFromX(e.touches[0].clientX)
-    }
+  // A mouse opens the side it is over and closes it on leaving. A finger taps
+  // a side to open it and taps it again to close it. Browsers send mouse
+  // events after a tap too, so each handler checks which one it was.
+  const pointer = useRef('mouse')
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse') setPosition(sideAt(e.clientX))
   }
-
-  const handleMouseLeave = () => setPosition(60)
+  const handlePointerLeave = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse') setPosition(REST)
+  }
+  const handlePointerDown = (e: React.PointerEvent) => {
+    pointer.current = e.pointerType
+  }
+  const handleClick = (e: React.MouseEvent) => {
+    if (pointer.current === 'mouse') return
+    const side = sideAt(e.clientX)
+    setPosition(now => (now === side ? REST : side))
+  }
 
   const clamp = (v: number) => Math.max(0, Math.min(100, v))
 
@@ -209,16 +228,11 @@ export function Component({ leftComponent, rightComponent }: DiagonalSliderProps
     return { polyPointsStr, clipPolygonStr }
   }, [displayPos, time])
 
-  const x1 = position
-  const x2 = Math.max(0, Math.min(100, position - 25))
-  const containerWidth = typeof window !== 'undefined' ? window.innerWidth : 1920
-  const containerHeight = typeof window !== 'undefined' ? window.innerHeight : 1080
-  const realX1 = (x1 / 100) * containerWidth
-  const realY1 = 0
-  const realX2 = (x2 / 100) * containerWidth
-  const realY2 = containerHeight
-  const angle = Math.atan2(realY2 - realY1, realX2 - realX1) * (180 / Math.PI)
-  const lineLength = Math.sqrt(Math.pow(realX2 - realX1, 2) + Math.pow(realY2 - realY1, 2))
+  // The bolt runs along the same line as the edge between the two panels
+  const x1 = (clamp(displayPos) / 100) * size.width
+  const x2 = (clamp(displayPos - ELECTRIC_CONFIG.clipOffset) / 100) * size.width
+  const angle = Math.atan2(size.height, x2 - x1) * (180 / Math.PI)
+  const lineLength = Math.hypot(x2 - x1, size.height)
 
   const leftClipStyle: CSSProperties & { WebkitClipPath?: string } = {
     WebkitClipPath: clipPolygonStr,
@@ -240,22 +254,22 @@ export function Component({ leftComponent, rightComponent }: DiagonalSliderProps
     <motion.div
       ref={containerRef}
       className="relative h-screen w-screen overflow-hidden select-none"
-      onMouseMove={handleMouseMove}
-      onTouchStart={handleTouchStart}
-      onMouseEnter={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onPointerDown={handlePointerDown}
+      onClick={handleClick}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
       style={{ pointerEvents: 'auto' }}
     >
       {/* Right panel — base layer */}
-      <div className="pointer-events-auto absolute inset-0 overflow-hidden" onMouseMove={handleMouseMove}>
+      <div className="pointer-events-auto absolute inset-0 overflow-hidden">
         <div className="h-full w-full">{rightComponent ?? fallbackRight}</div>
       </div>
 
       {/* Left panel — electric-clipped layer */}
-      <div className="pointer-events-auto absolute inset-0 overflow-hidden" style={leftClipStyle} onMouseMove={handleMouseMove}>
+      <div className="pointer-events-auto absolute inset-0 overflow-hidden" style={leftClipStyle}>
         <div className="h-full w-full">{leftComponent ?? fallbackLeft}</div>
       </div>
 
@@ -279,20 +293,23 @@ export function Component({ leftComponent, rightComponent }: DiagonalSliderProps
       </svg>
 
       {/* Shader glow overlay */}
-      <motion.div
+      <div
         className="absolute z-20 select-none"
-        animate={{ y: realY1, x: realX1, rotate: angle }}
-        transition={{ type: 'spring', stiffness: 120, restSpeed: 0.001, restDelta: 0.001, mass: 1.2, damping: 20 }}
-        style={{ width: `${lineLength}px`, userSelect: 'none', transformOrigin: 'left center' }}
+        style={{
+          width: `${lineLength}px`,
+          transform: `translateX(${x1}px) rotate(${angle}deg)`,
+          transformOrigin: 'left center',
+          userSelect: 'none',
+        }}
       >
-        <div className="h-8 w-[120vw] -translate-x-16 translate-y-2">
+        <div className="h-8 w-[120vw] -translate-x-16">
           <div className="pointer-events-none relative h-screen w-screen opacity-90">
-            <div className="pointer-events-none absolute inset-0 z-20 h-screen w-[100vw] translate-x-[10%] -translate-y-[48%] scale-150 lg:w-screen lg:translate-x-0">
+            <div className="pointer-events-none absolute inset-0 z-20 h-screen w-[100vw] translate-x-[10%] -translate-y-1/2 scale-150 lg:w-screen lg:translate-x-0">
               <ShaderCanvas className="pointer-events-none h-[100vh] w-[200vw]" />
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   )
 }

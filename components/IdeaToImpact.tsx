@@ -9,36 +9,36 @@ const PHASES = [
     label: 'The Beginning',
     title: 'Every great product starts with a blank canvas.',
     desc: 'Your idea is the seed. Before any line of code, there is a moment of pure possibility.',
-    color: '#A78BFA',
-    glow: 'rgba(124,58,237,0.18)',
+    color: '#7C3AED',
+    glow: 'rgba(167,139,250,0.34)',
   },
   {
     step: '02',
     label: 'Your Vision',
     title: 'You bring the spark. We listen closely.',
     desc: 'We dive deep into your goals, your users, and your market to understand exactly what to build.',
-    color: '#818CF8',
-    glow: 'rgba(79,70,229,0.20)',
+    color: '#4F46E5',
+    glow: 'rgba(129,140,248,0.34)',
   },
   {
     step: '03',
     label: 'WeThink Builds',
     title: 'Our engineers turn your vision into reality.',
     desc: 'From architecture to design to deployment — every function crafted with precision for your users.',
-    color: '#38BDF8',
-    glow: 'rgba(56,189,248,0.14)',
+    color: '#0369A1',
+    glow: 'rgba(56,189,248,0.30)',
   },
   {
     step: '04',
     label: 'Your Success',
     title: 'Watch your audience and revenue grow.',
     desc: "A product built right doesn't just launch — it scales. Real users, real growth, real impact.",
-    color: '#34D399',
-    glow: 'rgba(5,150,105,0.18)',
+    color: '#047857',
+    glow: 'rgba(52,211,153,0.30)',
   },
 ]
 
-const CODE_COLORS = ['#A78BFA', '#34D399', '#38BDF8', '#FB923C']
+const CODE_COLORS = ['#8B5CF6', '#10B981', '#0EA5E9', '#F97316']
 const MONTHS = ['J', 'F', 'M', 'A', 'M']
 
 export default function IdeaToImpact() {
@@ -108,18 +108,8 @@ export default function IdeaToImpact() {
     <section ref={sectionRef} id="journey" className="relative" style={{ height: '380vh' }}>
       <div
         className="sticky top-0 h-screen flex items-center overflow-hidden"
-        style={{ background: '#04080f' }}
+        style={{ background: 'var(--bg)' }}
       >
-        {/* Subtle grid */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
-        />
-
         {/* Atmospheric glow — changes per phase */}
         <motion.div
           className="absolute inset-0 pointer-events-none"
@@ -136,7 +126,7 @@ export default function IdeaToImpact() {
             width: 500,
             height: 500,
             borderRadius: '50%',
-            background: 'rgba(124,58,237,0.08)',
+            background: 'rgba(167,139,250,0.28)',
             filter: 'blur(100px)',
           }}
         />
@@ -148,7 +138,7 @@ export default function IdeaToImpact() {
             width: 400,
             height: 400,
             borderRadius: '50%',
-            background: 'rgba(56,189,248,0.05)',
+            background: 'rgba(45,212,191,0.18)',
             filter: 'blur(100px)',
           }}
         />
@@ -159,8 +149,8 @@ export default function IdeaToImpact() {
           className="absolute top-8 left-1/2 -translate-x-1/2 text-center z-10 pointer-events-none"
         >
           <span
-            className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase"
-            style={{ color: 'rgba(167,139,250,0.9)' }}
+            className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-bold tracking-[0.18em] uppercase"
+            style={{ color: '#6D28D9' }}
           >
             <span
               style={{
@@ -168,7 +158,7 @@ export default function IdeaToImpact() {
                 width: 22,
                 height: 2,
                 borderRadius: 2,
-                background: 'rgba(167,139,250,0.9)',
+                background: '#7C3AED',
               }}
             />
             From Idea to Impact
@@ -213,14 +203,14 @@ export default function IdeaToImpact() {
 
                     <h2
                       className="text-5xl xl:text-6xl font-black leading-tight mb-6"
-                      style={{ color: '#F1F5F9' }}
+                      style={{ color: 'var(--text)' }}
                     >
                       {phase.title}
                     </h2>
 
                     <p
                       className="text-lg leading-relaxed max-w-md"
-                      style={{ color: 'rgba(148,163,184,0.85)' }}
+                      style={{ color: '#4B5563' }}
                     >
                       {phase.desc}
                     </p>
@@ -261,7 +251,7 @@ export default function IdeaToImpact() {
                     </span>
                     <p
                       className="text-sm font-semibold mt-1 leading-snug"
-                      style={{ color: '#F1F5F9' }}
+                      style={{ color: 'var(--text)' }}
                     >
                       {phase.title}
                     </p>
@@ -291,11 +281,11 @@ export default function IdeaToImpact() {
                   className="relative"
                   style={{
                     padding: 8,
-                    background: 'linear-gradient(145deg, #2d1b69, #0f172a)',
+                    background: 'linear-gradient(145deg, #FFFFFF 0%, #EFE8FC 45%, #D9CCF5 100%)',
                     width: 240,
                     borderRadius: '2.5rem',
                     boxShadow:
-                      '0 40px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.07), inset 0 1px 0 rgba(255,255,255,0.10)',
+                      '0 40px 80px -12px rgba(76,29,149,0.34), 0 12px 28px rgba(76,29,149,0.12), 0 0 0 1px rgba(124,58,237,0.16), inset 0 1px 0 rgba(255,255,255,0.95)',
                   }}
                 >
                   {/* Side button detail */}
@@ -306,7 +296,7 @@ export default function IdeaToImpact() {
                       top: 90,
                       width: 3,
                       height: 40,
-                      background: 'rgba(255,255,255,0.06)',
+                      background: '#CDBDF0',
                       borderRadius: '0 2px 2px 0',
                     }}
                   />
@@ -314,12 +304,12 @@ export default function IdeaToImpact() {
                   {/* Screen */}
                   <div
                     className="relative overflow-hidden"
-                    style={{ height: 450, borderRadius: '2rem', background: '#0A0A14' }}
+                    style={{ height: 450, borderRadius: '2rem', background: '#FFFFFF' }}
                   >
                     {/* Notch */}
                     <div
                       className="absolute top-3 left-1/2 -translate-x-1/2 z-20"
-                      style={{ width: 72, height: 18, background: '#0f172a', borderRadius: 999 }}
+                      style={{ width: 64, height: 17, background: '#1F1535', borderRadius: 999 }}
                     />
 
                     {/* ─── S1: Empty ─── */}
@@ -329,15 +319,15 @@ export default function IdeaToImpact() {
                     >
                       <div
                         className="w-16 h-16 rounded-2xl mb-5 flex items-center justify-center"
-                        style={{ background: 'rgba(124,58,237,0.15)' }}
+                        style={{ background: '#F3ECFF' }}
                       >
                         <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
                           <rect x="3" y="3" width="26" height="26" rx="6" stroke="#7C3AED" strokeWidth="1.5" strokeDasharray="4 3" />
                         </svg>
                       </div>
-                      <div className="w-24 h-2.5 rounded-full bg-violet-900/40 mb-2.5" />
-                      <div className="w-16 h-2.5 rounded-full bg-violet-900/40 mb-5" />
-                      <p className="text-[11px] text-slate-300 text-center px-10 leading-relaxed">
+                      <div className="w-24 h-2.5 rounded-full bg-violet-100 mb-2.5" />
+                      <div className="w-16 h-2.5 rounded-full bg-violet-100 mb-5" />
+                      <p className="text-[11px] text-slate-600 text-center px-10 leading-relaxed">
                         Scroll to begin your journey
                       </p>
                     </motion.div>
@@ -352,7 +342,7 @@ export default function IdeaToImpact() {
                         style={{
                           width: 72,
                           height: 72,
-                          background: 'linear-gradient(135deg, #1a0a35, #2d1060)',
+                          background: 'linear-gradient(135deg, #F3ECFF, #DDCBFF)',
                         }}
                       >
                         <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
@@ -373,7 +363,7 @@ export default function IdeaToImpact() {
                         >
                           Your Idea
                         </div>
-                        <div className="text-sm font-semibold text-violet-100 leading-snug">
+                        <div className="text-sm font-semibold text-gray-700 leading-snug">
                           A vision waiting to become real
                         </div>
                       </div>
@@ -381,10 +371,10 @@ export default function IdeaToImpact() {
                         {['💡 Mobile App', '📊 Dashboard', '🛒 Marketplace'].map((t) => (
                           <div
                             key={t}
-                            className="text-xs px-3 py-2.5 rounded-xl text-violet-300 text-center font-medium"
+                            className="text-xs px-3 py-2.5 rounded-xl text-violet-800 text-center font-medium"
                             style={{
-                              background: 'rgba(124,58,237,0.12)',
-                              border: '1px dashed rgba(124,58,237,0.35)',
+                              background: '#F7F2FF',
+                              border: '1px dashed rgba(124,58,237,0.4)',
                             }}
                           >
                             {t}
@@ -395,23 +385,23 @@ export default function IdeaToImpact() {
 
                     {/* ─── S3: Building ─── */}
                     <motion.div
-                      style={{ opacity: s3, background: '#0f172a' }}
+                      style={{ opacity: s3, background: '#FAF8FF' }}
                       className="absolute inset-0 flex flex-col p-4 pt-11"
                     >
                       <div className="flex items-center gap-1.5 mb-4">
                         {['#f87171', '#fbbf24', '#4ade80'].map((c) => (
                           <div key={c} className="w-2.5 h-2.5 rounded-full" style={{ background: c }} />
                         ))}
-                        <span className="text-[10px] text-slate-400 font-mono ml-1.5">wethink-app.tsx</span>
+                        <span className="text-[10px] text-slate-500 font-mono ml-1.5">wethink-app.tsx</span>
                       </div>
 
                       <div className="space-y-3 flex-1">
                         {cl.map((w, i) => (
                           <div key={i} className="flex items-center gap-2.5">
-                            <span className="text-slate-600 text-[10px] font-mono w-3.5 flex-shrink-0">{i + 1}</span>
+                            <span className="text-slate-500 text-[10px] font-mono w-3.5 flex-shrink-0">{i + 1}</span>
                             <div
                               className="flex-1 overflow-hidden"
-                              style={{ height: 11, borderRadius: 3, background: 'rgba(255,255,255,0.05)' }}
+                              style={{ height: 11, borderRadius: 3, background: '#ECE6F9' }}
                             >
                               <motion.div
                                 style={{ width: w, background: CODE_COLORS[i], height: '100%', borderRadius: 3 }}
@@ -420,19 +410,19 @@ export default function IdeaToImpact() {
                           </div>
                         ))}
                         <div className="flex items-center gap-2.5">
-                          <span className="text-slate-600 text-[10px] font-mono w-3.5">5</span>
+                          <span className="text-slate-500 text-[10px] font-mono w-3.5">5</span>
                           <span className="text-slate-500 text-[10px] font-mono">{'});'}</span>
                         </div>
                       </div>
 
                       <div className="mt-3 pb-1">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[10px] text-slate-400">Deploying to cloud...</span>
-                          <span className="text-[10px] text-violet-400 font-mono">WeThink ✓</span>
+                          <span className="text-[10px] text-slate-600">Deploying to cloud...</span>
+                          <span className="text-[10px] text-violet-700 font-mono">WeThink ✓</span>
                         </div>
                         <div
                           className="overflow-hidden"
-                          style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.08)' }}
+                          style={{ height: 6, borderRadius: 999, background: '#E6DEF8' }}
                         >
                           <motion.div
                             style={{
@@ -448,17 +438,17 @@ export default function IdeaToImpact() {
 
                     {/* ─── S4: Success ─── */}
                     <motion.div
-                      style={{ opacity: s4, background: '#0A0A14' }}
+                      style={{ opacity: s4, background: '#FFFFFF' }}
                       className="absolute inset-0 flex flex-col"
                     >
                       <div
-                        className="flex items-center justify-between px-4 pb-2 border-b border-violet-900/40"
+                        className="flex items-center justify-between px-4 pb-2 border-b border-violet-100"
                         style={{ paddingTop: 44 }}
                       >
                         <span className="text-xs font-black" style={{ color: '#7C3AED' }}>WeThink App</span>
                         <div
                           className="w-6 h-6 rounded-full flex items-center justify-center"
-                          style={{ background: 'rgba(124,58,237,0.2)' }}
+                          style={{ background: '#EDE4FF' }}
                         >
                           <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#7C3AED' }} />
                         </div>
@@ -474,17 +464,17 @@ export default function IdeaToImpact() {
                           <div className="text-xl font-black text-white leading-none">
                             AED {revenue.toLocaleString()}
                           </div>
-                          <div className="text-[10px] text-emerald-300 mt-1">↑ 124% this month</div>
+                          <div className="text-[10px] text-emerald-200 mt-1">↑ 124% this month</div>
                         </div>
 
                         {/* Users */}
                         <div
                           className="flex items-center gap-2.5 p-2.5 rounded-xl"
-                          style={{ background: 'rgba(5,150,105,0.12)', border: '1px solid rgba(52,211,153,0.25)' }}
+                          style={{ background: '#EBFBF4', border: '1px solid rgba(16,185,129,0.28)' }}
                         >
                           <div
                             className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
-                            style={{ background: 'rgba(5,150,105,0.2)' }}
+                            style={{ background: '#CFF5E4' }}
                           >
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                               <circle cx="5.5" cy="5" r="2.2" stroke="#059669" strokeWidth="1.3" />
@@ -493,15 +483,15 @@ export default function IdeaToImpact() {
                             </svg>
                           </div>
                           <div>
-                            <div className="text-[10px] text-emerald-400/70">Active Users</div>
-                            <div className="text-sm font-black text-emerald-200">{users.toLocaleString()}</div>
+                            <div className="text-[10px] text-emerald-800">Active Users</div>
+                            <div className="text-sm font-black text-emerald-900">{users.toLocaleString()}</div>
                           </div>
-                          <div className="ml-auto text-[10px] font-bold" style={{ color: '#059669' }}>↑ 89%</div>
+                          <div className="ml-auto text-[10px] font-bold" style={{ color: '#047857' }}>↑ 89%</div>
                         </div>
 
                         {/* Bar chart */}
                         <div className="flex-1 min-h-0">
-                          <div className="text-[10px] text-violet-400/70 mb-2">Monthly Growth</div>
+                          <div className="text-[10px] text-violet-800 mb-2">Monthly Growth</div>
                           <div className="flex items-end gap-2" style={{ height: 70 }}>
                             {bh.map((h, i) => (
                               <motion.div
@@ -518,7 +508,7 @@ export default function IdeaToImpact() {
                           </div>
                           <div className="flex justify-between mt-1.5">
                             {MONTHS.map((m, mi) => (
-                              <span key={`${m}-${mi}`} className="text-[9px] text-violet-400/50 flex-1 text-center">{m}</span>
+                              <span key={`${m}-${mi}`} className="text-[9px] text-slate-500 flex-1 text-center">{m}</span>
                             ))}
                           </div>
                         </div>
@@ -528,7 +518,7 @@ export default function IdeaToImpact() {
                     {/* Home bar */}
                     <div
                       className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20"
-                      style={{ width: 56, height: 4, background: '#d1d5db', borderRadius: 999 }}
+                      style={{ width: 56, height: 4, background: '#C9BFE0', borderRadius: 999 }}
                     />
                   </div>
                 </div>
@@ -541,7 +531,7 @@ export default function IdeaToImpact() {
                     key={i}
                     animate={{
                       width: activePhase === i ? 28 : 8,
-                      backgroundColor: activePhase >= i ? phase.color : 'rgba(255,255,255,0.15)',
+                      backgroundColor: activePhase >= i ? phase.color : 'rgba(124,58,237,0.2)',
                     }}
                     transition={{ duration: 0.35 }}
                     style={{ height: 8, borderRadius: 999 }}

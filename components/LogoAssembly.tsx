@@ -20,14 +20,14 @@ const pieces = [
   },
   {
     id: 'right-arm',
-    clip: 'polygon(54% 38%, 100% 38%, 100% 100%, 54% 100%)',
+    clip: 'polygon(54% 36%, 100% 36%, 100% 100%, 54% 100%)',
     fromX: 380,
     fromY: 80,
     fromRotate: 18,
   },
   {
     id: 'dot',
-    clip: 'polygon(66% 0%, 100% 0%, 100% 40%, 66% 40%)',
+    clip: 'polygon(66% 0%, 100% 0%, 100% 36%, 66% 36%)',
     fromX: 260,
     fromY: -280,
     fromRotate: 25,
@@ -85,16 +85,17 @@ export default function LogoAssembly() {
 
   return (
     <section ref={sectionRef} style={{ height: '450vh' }} className="relative">
-      <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#050508]">
+      <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden"
+        style={{ background: 'radial-gradient(ellipse 75% 65% at 50% 46%, #FFFFFF 0%, #F9F5FF 45%, var(--bg) 100%)' }}>
 
         {/* Ambient glow */}
         <motion.div
           style={{ opacity: glowOpacity }}
-          className="absolute w-[600px] h-[600px] rounded-full pointer-events-none"
+          className="absolute w-[760px] h-[760px] pointer-events-none"
           // inline style needed to use motion value
         >
-          <div className="w-full h-full rounded-full" style={{
-            background: 'radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%)',
+          <div className="w-full h-full" style={{
+            background: 'radial-gradient(circle 258px at 34% 47%, rgba(0,180,189,0.2) 0%, rgba(0,180,189,0.07) 50%, transparent 100%), radial-gradient(circle 288px at 62% 50%, rgba(124,58,237,0.24) 0%, rgba(124,58,237,0.08) 52%, transparent 100%)',
           }} />
         </motion.div>
 
@@ -113,7 +114,7 @@ export default function LogoAssembly() {
           style={{ opacity: textOpacity, y: textY }}
           className="mt-6 text-center"
         >
-          <p className="text-2xl md:text-3xl font-black tracking-tight text-white">
+          <p className="text-2xl md:text-3xl font-black tracking-tight" style={{ color: 'var(--text)' }}>
             We<span className="gradient-text">Think</span>
           </p>
           <p className="text-sm mt-2 tracking-widest uppercase" style={{ color: 'var(--text-muted)' }}>
@@ -126,13 +127,13 @@ export default function LogoAssembly() {
           style={{ opacity: hintOpacity }}
           className="absolute bottom-10 flex flex-col items-center gap-2"
         >
-          <span className="text-[10px] uppercase tracking-widest text-white/30">Scroll to assemble</span>
+          <span className="text-[10px] uppercase tracking-widest text-gray-500">Scroll to assemble</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-4 h-7 border border-white/20 rounded-full flex items-start justify-center pt-1"
+            className="w-4 h-7 border border-violet-400/60 rounded-full flex items-start justify-center pt-1"
           >
-            <div className="w-0.5 h-1.5 rounded-full bg-violet-400/60" />
+            <div className="w-0.5 h-1.5 rounded-full bg-violet-600" />
           </motion.div>
         </motion.div>
 
