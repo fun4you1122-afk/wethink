@@ -6,6 +6,7 @@ import Navbar from '@/components/site/Navbar'
 import Footer from '@/components/site/Footer'
 import SmoothScroll from '@/components/SmoothScroll'
 import GlobalOverlays from '@/components/GlobalOverlays'
+import LandOnSection from '@/components/LandOnSection'
 import '@/app/globals.css'
 import '@/app/site.css'
 
@@ -41,6 +42,7 @@ export default function SiteShell({
         <a href="#main" className="skip">
           {UI.skipToContent[lang]}
         </a>
+        <LandOnSection />
         <GlobalOverlays />
         <Navbar lang={lang} />
         <SmoothScroll>
