@@ -22,6 +22,15 @@ const WORDS = ['Think', 'Build', 'Grow']
 const LONGEST = WORDS.reduce((a, b) => (b.length > a.length ? b : a))
 const ROLL = { duration: 0.62, ease: [0.22, 1, 0.28, 1] as const }
 
+/**
+ * The letters are set tight, so the last one of each half reaches past its own
+ * box, and paint and clip both stop at the box: the "e" and the "k" came out
+ * shaved on the right. Each half gets this much more room, taken back by an
+ * equal negative margin, so nothing moves.
+ */
+const ROOM = '0.1em'
+const roomy: React.CSSProperties = { paddingRight: ROOM, marginRight: `-${ROOM}` }
+
 export default function WeWordmark({
   className = '',
   ramp = 'var(--logo-ramp)',
@@ -37,15 +46,18 @@ export default function WeWordmark({
   const [still, setStill] = useState(false)
   const [metrics, setMetrics] = useState({ we: 0, line: 0 })
 
-  const weRef = useRef<HTMLSpanElement>(null)
+  const wordRef = useRef<HTMLSpanElement>(null)
   const lineRef = useRef<HTMLSpanElement>(null)
 
   // Measure before paint, and again whenever the line can have reflowed, so
   // the ramp offset stays right across breakpoints and font loading.
   useLayoutEffect(() => {
     const measure = () => {
-      const we = weRef.current?.getBoundingClientRect().width ?? 0
-      const line = lineRef.current?.getBoundingClientRect().width ?? 0
+      const all = lineRef.current?.getBoundingClientRect()
+      const word = wordRef.current?.getBoundingClientRect()
+      if (!all || !word) return
+      const we = word.left - all.left
+      const line = all.width
       setMetrics((m) => (Math.abs(m.we - we) < 0.5 && Math.abs(m.line - line) < 0.5 ? m : { we, line }))
     }
     measure()
@@ -76,14 +88,16 @@ export default function WeWordmark({
   }
 
   // the same wash the whole line would have had, offset per half
+  const wash = metrics.line ? `calc(${metrics.line}px + ${ROOM}) 100%` : '100% 100%'
   const wePaint: React.CSSProperties = {
     ...clip,
-    backgroundSize: metrics.line ? `${metrics.line}px 100%` : '100% 100%',
+    ...roomy,
+    backgroundSize: wash,
     backgroundPosition: '0 0',
   }
   const wordPaint: React.CSSProperties = {
     ...clip,
-    backgroundSize: metrics.line ? `${metrics.line}px 100%` : '100% 100%',
+    backgroundSize: wash,
     backgroundPosition: metrics.we ? `-${metrics.we}px 0` : '0 0',
     backgroundRepeat: 'no-repeat',
   }
@@ -94,19 +108,20 @@ export default function WeWordmark({
       className={`inline-flex items-baseline ${className}`}
       style={{ fontFamily: 'var(--font-display)' }}
     >
-      <span ref={weRef} style={wePaint}>
-        We
-      </span>
+      <span style={wePaint}>We</span>
 
       {still ? (
-        <span style={wordPaint}>{WORDS[0]}</span>
+        <span ref={wordRef} style={{ ...wordPaint, ...roomy }}>
+          {WORDS[0]}
+        </span>
       ) : (
         <span
+          ref={wordRef}
           className="relative inline-block overflow-hidden align-baseline"
           aria-live="polite"
           // a touch of room top and bottom so ascenders and descenders are not
           // shaved by the clip while a word is mid-roll
-          style={{ paddingTop: '0.12em', paddingBottom: '0.12em', marginTop: '-0.12em', marginBottom: '-0.12em' }}
+          style={{ ...roomy, paddingTop: '0.12em', paddingBottom: '0.12em', marginTop: '-0.12em', marginBottom: '-0.12em' }}
         >
           <span className="invisible block" aria-hidden="true">
             {LONGEST}
