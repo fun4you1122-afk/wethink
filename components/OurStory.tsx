@@ -182,17 +182,11 @@ export default function OurStory() {
         </div>
         <hr className="my-[2vw] border-t border-white/30" />
         <p className="max-w-[50ch] text-[clamp(1rem,2.5vw,2rem)] font-normal leading-relaxed opacity-90">
-          Since 2019 — thousands of projects. One consistent outcome — businesses that outperform their
-          competition because their technology finally works for them.
+          Since 2019, one consistent outcome — businesses that outperform their competition because
+          their technology finally works for them.
         </p>
         <hr className="my-[2vw] border-t border-white/30" />
         <div className="flex flex-wrap gap-[3vw]">
-          <div className="min-w-[180px] flex-1">
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider">5,000+ Projects</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-              Delivered across government, finance, healthcare, education, and enterprise in the UAE and Gulf.
-            </p>
-          </div>
           <div className="min-w-[180px] flex-1">
             <p className="mb-2 text-sm font-bold uppercase tracking-wider">99.98% Uptime</p>
             <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
@@ -213,12 +207,6 @@ export default function OurStory() {
         </p>
         <hr className="my-[2vw] border-t border-white/30" />
         <div className="flex flex-wrap gap-[3vw]">
-          <div className="min-w-[180px] flex-1">
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider">1,000+ Clients</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-              From lean startups to multi-billion-dirham government entities — we scale to match you.
-            </p>
-          </div>
           <div className="min-w-[180px] flex-1">
             <p className="mb-2 text-sm font-bold uppercase tracking-wider">100% On-Time</p>
             <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">

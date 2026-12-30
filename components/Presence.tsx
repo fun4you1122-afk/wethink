@@ -4,13 +4,25 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 /*
-  ADMIN GUIDE — how to enable each card:
+  ADMIN GUIDE — how to bring this section back:
+
+  The list below is empty on purpose. It used to hold stock footage captioned as
+  events we had attended. The section stays off the page until there is at least
+  one real entry, so only our own photos and videos belong here.
+
   1. Drop your photo/video files into  public/presence/
-     (e.g. public/presence/gitex-2025.jpg, public/presence/workshop-adu.mp4)
-  2. Fill in the entry below: set `src` to '/presence/your-file.jpg' (or .mp4)
-     and set `type` to 'image' or 'video'.
-  3. Any entry with an empty `src` renders as a styled "coming soon" tile,
-     so the section never looks broken while you gather media.
+     (e.g. public/presence/marhaba-thailand.jpg, or an .mp4)
+  2. Add an entry to ITEMS for each one, for example:
+       {
+         type: 'image',
+         src: '/presence/marhaba-thailand.jpg',
+         title: 'Marhaba Thailand',
+         kind: 'Exhibition',
+         location: 'Reem Mall, Abu Dhabi',
+         date: 'Sep 2026',
+         wide: true,
+       },
+     `type` is 'image' or 'video', and `wide` spans two columns on desktop.
   Videos autoplay muted immediately (no click needed) and show a play badge.
 */
 
@@ -24,58 +36,7 @@ type MediaItem = {
   wide?: boolean // spans 2 columns on desktop
 }
 
-const ITEMS: MediaItem[] = [
-  {
-    type: 'video',
-    src: 'https://assets.mixkit.co/videos/13192/13192-720.mp4',
-    title: 'Tech Exhibition',
-    kind: 'Exhibition',
-    location: 'Dubai',
-    date: 'Oct 2025',
-    wide: true,
-  },
-  {
-    type: 'image',
-    src: 'https://images.pexels.com/photos/11329860/pexels-photo-11329860.jpeg?w=1200&q=75&fit=crop',
-    title: 'Startup Impact Event',
-    kind: 'Conference',
-    location: 'Abu Dhabi',
-    date: 'Sep 2025',
-  },
-  {
-    type: 'image',
-    src: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&q=75&fit=crop',
-    title: 'Coding Hackathon',
-    kind: 'Workshop',
-    location: 'Abu Dhabi',
-    date: 'Jun 2025',
-  },
-  {
-    type: 'video',
-    src: 'https://assets.mixkit.co/videos/36817/36817-720.mp4',
-    title: 'AI & Innovation Summit',
-    kind: 'Panel',
-    location: 'Dubai',
-    date: 'Apr 2025',
-  },
-  {
-    type: 'video',
-    src: 'https://videos.pexels.com/video-files/3252123/3252123-hd_1920_1080_25fps.mp4',
-    title: 'Founders Meetup',
-    kind: 'Meetup',
-    location: 'Abu Dhabi',
-    date: 'Feb 2025',
-  },
-  {
-    type: 'image',
-    src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=75&fit=crop',
-    title: 'Developer Community Gathering',
-    kind: 'Meetup',
-    location: 'Dubai',
-    date: 'Nov 2024',
-    wide: true,
-  },
-]
+const ITEMS: MediaItem[] = []
 
 const KIND_COLORS: Record<MediaItem['kind'], string> = {
   Conference: '#A78BFA',
@@ -223,6 +184,8 @@ function MediaCard({ item, index }: { item: MediaItem; index: number }) {
 export default function Presence() {
   const headingRef = useRef<HTMLDivElement>(null)
   const inView = useInView(headingRef, { once: true, margin: '-80px' })
+
+  if (ITEMS.length === 0) return null
 
   return (
     <section id="presence" className="section-padding relative overflow-hidden">

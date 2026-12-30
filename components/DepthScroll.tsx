@@ -30,7 +30,7 @@ const SECTIONS = [
   },
   {
     color: 'hsl(288 75% 75%)',
-    title: '5+ years · 5000+ projects · 1000+ clients',
+    title: 'Building in Abu Dhabi since 2019',
     body: 'Ready to be next? 🚀',
     center: true,
   },
