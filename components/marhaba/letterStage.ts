@@ -126,7 +126,7 @@ float flap(vec2 p){ vec2 q=vec2(abs(p.x),HH-p.y), n=normalize(vec2(LEN,.5));
   float t=smax(dot(q-vec2(.5,0.),n),dot(vec2(-q.x,q.y)-vec2(.5,0.),n),.09)-.016*sin(clamp(q.y/LEN,0.,1.)*3.1416);
   return min(t,length((q-vec2(0.,LEN-.03))*vec2(1.315,1.))-.088); }
 void main(){
-  vec2 p=vP; float d=box(p,vec2(.5,HH),.016), l=lit(uN,.36), at=p.x*.8+p.y*.6-uE.z;
+  vec2 p=vP; float d=box(p,vec2(.5,HH),.016), l=lit(uN,.24), at=p.x*.8+p.y*.6-uE.z;
   if(uPart==2){
     p.x=-p.x;
     vec3 c=paper(p+3.);
@@ -172,18 +172,18 @@ void main(){
     float ring=length(q)-1.;
     vec3 c=paper(p+5.);
     c=mix(c,gold(n,at),line(d+.024,.0015));
-    c*=tone(lit(n,.36)*(1.-.06*exp(min(d,0.)/.012))*(1.-.30*exp(-max(length(q-vec2(-.04,.06))-1.,0.)/.12)));
+    c*=tone(lit(n,.24)*(1.-.06*exp(min(d,0.)/.012))*(1.-.30*exp(-max(length(q-vec2(-.04,.06))-1.,0.)/.12)));
     vec4 e=abs(q.x)<1.&&abs(q.y)<1. ? texture(tSeal,q*.5+.5) : vec4(0.);
     float w=(q.x*.5+q.y*.35-uE.z*2.2)*3.2;
-    e.rgb*=lit(n,.36); e.rgb+=e.a*vec3(1.,.95,.8)*.5*exp(-w*w);
+    e.rgb*=lit(n,.24); e.rgb+=e.a*vec3(1.,.95,.8)*.5*exp(-w*w);
     o=vec4(c*a,a); o=e+o*(1.-e.a); return;
   }
   n=-n;
   vec3 c=mix(paper(p+9.),silk(p,uE.y+1.2),edge(d+.018)*smoothstep(.008,.014,p.y));
-  c*=tone(lit(n,.36)*(1.-.10*exp(-p.y/.016)));
+  c*=tone(lit(n,.24)*(1.-.10*exp(-p.y/.016)));
   // the back of the seal
   float w=length(q), r=edge(w-1.), g=.5+.5*sin((q.x*.8+q.y*.6)*2.6+uE.y*1.3);
-  vec3 b=mix(vec3(.93,.76,.40),vec3(1.,.93,.72),g)*mix(1.,.86,smoothstep(.84,.90,w)*(1.-smoothstep(.93,.97,w)))*lit(n,.36);
+  vec3 b=mix(vec3(.93,.76,.40),vec3(1.,.93,.72),g)*mix(1.,.86,smoothstep(.84,.90,w)*(1.-smoothstep(.93,.97,w)))*lit(n,.24);
   b*=1.-.25*exp(-max(d,0.)/.006);
   o=vec4(mix(b,c,a),1.)*max(a,r);
 }`
