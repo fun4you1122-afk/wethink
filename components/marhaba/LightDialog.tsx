@@ -16,38 +16,67 @@ export function LightDialog({
   onClose,
   label,
   children,
+  className = '',
+  scene,
+  leave = 0,
 }: {
   open: boolean
   onClose: () => void
   label: string
   children: React.ReactNode
+  className?: string
+  /** something that plays over the whole first screen */
+  scene?: React.ReactNode
+  /** how long it takes to go, in milliseconds */
+  leave?: number
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const going = useRef(0)
 
   useEffect(() => {
     const dialog = ref.current
     if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
+    if (open && !dialog.open) {
+      window.clearTimeout(going.current)
+      delete dialog.dataset.leaving
+      dialog.showModal()
+    }
     if (!open && dialog.open) dialog.close()
   }, [open])
+  useEffect(() => () => window.clearTimeout(going.current), [])
+
+  const close = () => {
+    const dialog = ref.current
+    if (!leave || !dialog || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return onClose()
+    if (dialog.dataset.leaving) return
+    dialog.dataset.leaving = 'true'
+    going.current = window.setTimeout(onClose, leave)
+  }
 
   return (
     <dialog
       ref={ref}
       aria-label={label}
       onClose={onClose}
+      onCancel={(e) => {
+        // the Escape key
+        if (!leave) return
+        e.preventDefault()
+        close()
+      }}
       onClick={(e) => {
         // anywhere outside the content closes it
-        if (!(e.target as HTMLElement).closest('[data-dialog-body]')) onClose()
+        if (!(e.target as HTMLElement).closest('[data-dialog-body]')) close()
       }}
       data-lenis-prevent=""
-      className="light-dialog"
+      className={`light-dialog ${className}`}
     >
+      {open && scene}
       {open && (
         <div className="light-dialog-room">
           <button
             type="button"
-            onClick={onClose}
+            onClick={close}
             aria-label="Close"
             className="fixed right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full border bg-white shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95"
             style={{ borderColor: 'rgba(124,58,237,0.18)', color: 'var(--text)' }}

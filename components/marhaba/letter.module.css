@@ -1,0 +1,140 @@
+/* The Ambassador's letter, opened. The scene itself is in letterStage.ts; this is
+   the room it plays in, and everything that happens around it. */
+
+/* the light of the hero, with a little gold in it */
+.room.room {
+  background:
+    radial-gradient(64vmax 50vmax at 0% 106%, rgba(9, 183, 201, 0.17), rgba(9, 183, 201, 0) 72%),
+    radial-gradient(66vmax 60vmax at 108% 24%, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0) 72%),
+    radial-gradient(54vmax 34vmax at 36% -14%, rgba(250, 204, 92, 0.16), rgba(250, 204, 92, 0) 74%),
+    #fbfafe;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.room[open] [data-dialog-body] { animation: none; }
+
+.room.room[data-leaving] { animation: go 0.2s ease-out forwards; pointer-events: none; }
+.room[data-leaving] [data-dialog-body] { animation: sink 0.2s ease-out forwards; }
+@keyframes go { to { opacity: 0; } }
+@keyframes sink { to { transform: translateY(10px) scale(0.985); } }
+
+/* above the page's own letter and words, below the button that closes */
+.scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── the page: the letter, and its words written out ── */
+
+/* `--fit` is as wide as the letter can be with all of it on the screen */
+.desk {
+  --edge: 7.5rem;
+  --fit: calc((100vh - var(--edge)) * 0.9743);
+  --fit: calc((100svh - var(--edge)) * 0.9743);
+  display: grid;
+  align-items: start;
+  gap: 2rem;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+.sheet { width: min(100%, max(var(--fit), 15rem)); margin-inline: auto; }
+@media (min-width: 1024px) {
+  .desk { gap: 3rem; grid-template-columns: min(calc((100% - 3rem) * 7 / 12), max(var(--fit), 18rem)) minmax(0, 1fr); }
+  .sheet { width: 100%; }
+}
+/* a phone held sideways: both side by side, next to the closing button */
+@media (min-width: 560px) and (max-height: 540px) {
+  .room :global(.light-dialog-room) { padding: 1.25rem 5rem 1.25rem 1.25rem; }
+  .desk { --edge: 2.5rem; gap: 1.5rem; grid-template-columns: min(48%, max(var(--fit), 13rem)) minmax(0, 1fr); }
+  .sheet { width: 100%; }
+}
+
+.lean { position: relative; }
+.paper {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(76, 29, 149, 0.18);
+}
+/* the light follows the mouse over the paper … */
+.light {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+  pointer-events: none;
+}
+/* … and the letter's own gold frame shines where it passes */
+.gilt {
+  position: absolute;
+  inset: 1.42% 1.9% 1.38% 1.84%;
+  padding: 2px;
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .desk[data-step='done'] .sheet:hover .light,
+  .desk[data-step='done'] .sheet:hover .gilt { opacity: 1; }
+}
+
+.card {
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+  color: var(--text);
+}
+
+/* ── the order of things ── */
+
+.desk[data-step='wait'] .lean,
+.desk[data-step='scene'] .lean,
+.desk[data-step='read'] .lean { visibility: hidden; }
+.desk[data-step='wait'] .card,
+.desk[data-step='scene'] .card { opacity: 0; }
+
+.desk[data-step='read'] .card,
+.desk[data-step='done'] .card { animation: rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(34px); } }
+
+/* The words run in like fresh ink, in our colours, and dry. The gradient leans by
+   about one line per line, so it reaches the left of each line before the right.
+   Only while it runs are the letters see-through: afterwards this is plain text. */
+.desk[data-step='read'] .words,
+.desk[data-step='done'] .words {
+  background: linear-gradient(175deg, var(--text) 43.5%, #6d28d9 47%, #0797b4 49.5%, rgba(7, 151, 180, 0) 52%) 0 0 / 0 0 no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ink 1.9s 0.1s cubic-bezier(0.35, 0.3, 0.65, 1) backwards;
+}
+/* from the first line, which is where the coloured edge stands at 86% */
+@keyframes ink {
+  from { color: transparent; background-size: 100% 260%; background-position: 0 86%; }
+  to { color: transparent; background-size: 100% 260%; background-position: 0 6%; }
+}
+
+/* ── without a graphics card: the paper floats in and the light still passes ── */
+
+.desk[data-step='plain'] .lean { animation: float 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes float { from { opacity: 0; transform: perspective(1400px) translateY(70px) rotateX(-24deg) rotateZ(-2deg) scale(0.92); } }
+.desk[data-step='plain'] .card { animation: rise 0.75s 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.desk[data-step='plain'] .lean::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 236, 190, 0.55) 49%, rgba(255, 255, 255, 0.7) 51%, rgba(255, 255, 255, 0) 62%) 0 0 / 300% 100% no-repeat;
+  animation: pass 1.3s 0.45s ease-in-out both;
+}
+@keyframes pass { from { background-position: 100% 0; } to { background-position: 0 0; } }
