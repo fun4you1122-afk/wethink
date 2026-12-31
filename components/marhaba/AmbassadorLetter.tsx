@@ -15,7 +15,7 @@ import {
 import { ArrowRight, Search } from 'lucide-react'
 import { LETTER, QUOTES } from './content'
 import { letterSerif } from './font'
-import { LightDialog } from './LightDialog'
+import { LetterDialog } from './LetterDialog'
 import { LitWords, useStill } from './motion'
 
 /**
@@ -23,50 +23,14 @@ import { LitWords, useStill } from './motion'
  *
  * It is the letter itself, not a card about it: folded in three as it would
  * arrive, and opened by scrolling. Once it is flat, a mouse becomes a
- * magnifying glass over the page, and a click or a tap opens it full size with
- * its words written out beside it, because on a phone the picture is too small
- * to read.
+ * magnifying glass over the page, and a click or a tap opens it full size
+ * (LetterDialog.tsx).
  */
 
 const LENS = 210
 const ZOOM = 2.4
 const BACK = 'linear-gradient(180deg, #FFFFFF 0%, #F6F3EE 100%)'
-/** where the sheet is folded: close to the thirds, in the gaps between lines of text */
-const FOLDS = [0, 0.3417, 0.6908, 1]
-
-export function LetterDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  return (
-    <LightDialog open={open} onClose={onClose} label="Letter from the Ambassador of Thailand">
-      <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-        <img
-          src={LETTER.image}
-          width={LETTER.width}
-          height={LETTER.height}
-          alt={`Signed letter from ${LETTER.name}, ${LETTER.date}. Its full text is beside this picture.`}
-          className="h-auto w-full rounded-lg bg-white"
-          style={{ boxShadow: '0 30px 80px rgba(76,29,149,0.18)' }}
-        />
-        <div
-          className={`${letterSerif.className} space-y-4 rounded-3xl border bg-white p-6 text-[1.1rem] leading-relaxed sm:p-8 lg:mt-2`}
-          style={{ color: 'var(--text)', borderColor: 'rgba(124,58,237,0.12)' }}
-        >
-          <p style={{ color: 'var(--text-muted)' }}>{LETTER.date}</p>
-          <p>{LETTER.greeting}</p>
-          {LETTER.body.map((paragraph) => (
-            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-          ))}
-          <p>
-            {LETTER.signOff}
-            <br />
-            {LETTER.signature[0]}
-            <br />
-            {LETTER.signature[1]}
-          </p>
-        </div>
-      </div>
-    </LightDialog>
-  )
-}
+const FOLDS = [0, ...LETTER.folds, 1]
 
 /** One third of the sheet: the letter on the front, plain paper on the back. */
 function Third({

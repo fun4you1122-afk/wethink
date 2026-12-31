@@ -12,8 +12,8 @@ import {
 } from 'framer-motion'
 import { ArrowUpRight, Play } from 'lucide-react'
 import { LETTER, POSTS, PRESS, QUOTES } from '@/components/marhaba/content'
-import { LetterDialog } from '@/components/marhaba/AmbassadorLetter'
 import { letterSerif } from '@/components/marhaba/font'
+import { LetterDialog } from '@/components/marhaba/LetterDialog'
 import { InstagramFilm } from '@/components/marhaba/LightDialog'
 import { CountUp, LitWords, Tilt, useStill } from '@/components/marhaba/motion'
 

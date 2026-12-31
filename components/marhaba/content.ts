@@ -10,6 +10,11 @@ export const LETTER = {
   image: '/marhaba/letter.webp',
   width: 1440,
   height: 1478,
+  /** where the sheet is folded: close to the thirds, in the gaps between lines of text */
+  folds: [0.3417, 0.6908],
+  /** when each spot of the signature is written, from black to white; not the signature itself */
+  signing: '/marhaba/signing.webp',
+  emblem: '/embassy/royal-thai-embassy.png',
   date: '22 September 2026',
   name: 'H.E. Bolbongse Vangphaen',
   title: 'Ambassador of the Kingdom of Thailand to the United Arab Emirates',
