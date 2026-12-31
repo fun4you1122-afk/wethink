@@ -1,5 +1,5 @@
 #!/bin/sh
-# Cuts the five clips of the hero out of the two reels and slows them down smoothly.
+# Cuts four clips of the hero out of two reels and slows them down smoothly. The fifth comes from reel.py.
 # usage: sh cut.sh <ai-everything reel.mp4> <women's panel reel.mp4>     (needs ffmpeg)
 set -e
 A=$(realpath "$1") W=$(realpath "$2")
@@ -11,7 +11,6 @@ cut() { # name, reel, start, length, crop and size, pictures a second
   echo "$1: $(ls "work/$1" | wc -l) pictures"
 }
 cut speaker "$A" 8.5 1.767 "scale=608:1080:flags=lanczos" 120
-cut speaker-close "$A" 8.98 1.29 "crop=516:800:204:336" 180
 cut face "$A" 12.70 0.60 "crop=584:860:136:195,scale=432:636:flags=lanczos" 240
 cut vehicle "$A" 16.66 0.58 "crop=560:560:0:484" 240
 # this reel repeats a picture five times; those are left out, or the movement would stutter

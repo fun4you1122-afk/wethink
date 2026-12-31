@@ -30,7 +30,7 @@ type Pic = 'gate' | 'shade' | 'ops' | 'kidi' | 'invitation' | 'programme' | 'erp
 export const FILES: Record<Kind, { film: [number, number]; clips: Box[]; sheet: [number, number]; pics: Record<Pic, Box> }> = {
   wide: {
     film: [1920, 1088],
-    clips: [[0, 0, 608, 1080], [608, 0, 432, 636], [1040, 0, 432, 636], [1472, 0, 432, 636], [608, 640, 708, 444]],
+    clips: [[0, 0, 608, 1080], [608, 0, 432, 636], [1040, 0, 432, 636], [1472, 0, 432, 636], [608, 640, 1296, 336]],
     sheet: [1948, 2222],
     pics: {
       gate: [8, 8, 758, 1096], shade: [8, 1900, 200, 290], ops: [782, 8, 1144, 788], kidi: [782, 812, 980, 709],
@@ -39,8 +39,8 @@ export const FILES: Record<Kind, { film: [number, number]; clips: Box[]; sheet: 
     },
   },
   slim: {
-    film: [1136, 736],
-    clips: [[0, 0, 368, 656], [368, 0, 256, 376], [624, 0, 256, 376], [880, 0, 256, 376], [368, 376, 572, 360]],
+    film: [1136, 960],
+    clips: [[0, 0, 368, 656], [368, 0, 256, 376], [624, 0, 256, 376], [880, 0, 256, 376], [0, 656, 1136, 294]],
     sheet: [1091, 1244],
     pics: {
       gate: [4, 4, 424, 614], shade: [4, 1064, 112, 162], ops: [438, 4, 641, 441], kidi: [438, 455, 549, 397],
@@ -49,7 +49,10 @@ export const FILES: Record<Kind, { film: [number, number]; clips: Box[]; sheet: 
     },
   },
 }
-/** this clip is stored lying on its side, rows and columns swapped, to use the free space of the film */
+/**
+ * This clip is made for the first stroke and leans along with it. It is stored
+ * lying on its side, rows and columns swapped, to use the free space of the film.
+ */
 export const LYING = 4
 /** the gate's shadow is drawn a little larger than the gate, because it is soft */
 export const SHADE_FIT = 1.386
@@ -132,7 +135,7 @@ const stroke = (i: number): Slab => {
 /** the footage inside a piece: which clip, which part of it, how much brand colour lies over it, and whose colour */
 const clip = (n: number, zoom: number, x: number, y: number, wash: number, i: number): Face => ({ k: 'film', clip: n, zoom, x, y, wash, g: INK[i] })
 const pic = (name: Pic, i: number): Face => ({ k: 'pic', name, g: PALE[i] })
-/** what the four strokes of the logo show: the speaker, the digital face, the vehicle on show and the panel */
+/** what the four strokes of the logo show: our giant screen at Reem Mall, the digital face, the vehicle on show and the panel */
 const HOME_FACES: Face[] = [
   clip(LYING, 1, 0.5, 0.5, 0.12, 0),
   clip(1, 1.08, 0.47, 0.5, 0.34, 1),

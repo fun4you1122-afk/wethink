@@ -277,12 +277,13 @@ export default function HomeHero() {
       <div ref={view} className={css.view}>
         <div ref={opener} className={css.opener} aria-hidden="true">
           <div className={css.glass}>
-            <div className={css.upright}>
+            <div className={css.film}>
               <picture>
                 <source media={LARGE} srcSet="/hero/film-wide.webp" />
                 <img src="/hero/film-slim.webp" alt="" fetchPriority="high" decoding="sync" draggable={false} />
               </picture>
             </div>
+            <div className={css.shine} />
           </div>
         </div>
         <canvas ref={canvas} className={css.canvas} aria-hidden="true" />
