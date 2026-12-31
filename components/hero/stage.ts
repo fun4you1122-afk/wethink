@@ -98,10 +98,10 @@ vec3 studio(vec3 n, vec3 v, vec3 c, float gloss){
   col+=room*rimlight*gloss*1.25+pow(hot,mix(26.,110.,gloss))*gloss*.42+smoothstep(.9972,.9992,hot)*.6*gloss;
   return sqrt(clamp(col,0.,1.));
 }
-vec3 look(int k, vec4 m, vec4 q, float wash, mat3 g, vec2 uv, float t){
+vec3 look(int k, vec4 m, vec4 q, float wash, mat3 g, vec2 uv, vec2 own, float t){
   vec3 s=ramp(g,t);
   if(k==0) return s;
-  vec2 c=clamp((k==3 ? uv.yx : uv)*m.xy+m.zw,q.xy,q.zw);
+  vec2 c=clamp((k==3 ? own.yx : uv)*m.xy+m.zw,q.xy,q.zw);
   if(k==2) return mix(s,texture(tPics,c).rgb,uPics);
   vec3 a=mix(texture(tStill,c).rgb,texture(tFilm,c).rgb,uLive);
   return mix(mix(a,soft(a,s),.7*wash),s,.3*wash);
@@ -112,10 +112,12 @@ void main(){
   vec3 rim=ramp(uC,t);
   if(vF<.5){ o=vec4(studio(n,v,rim,uK.w),1.); return; }
   vec2 q=vec2(uUp.x*vP.x-uUp.y*vP.y,uUp.y*vP.x+uUp.x*vP.y), uv=q*uUp.zw+.5; uv.y=1.-uv.y;
+  // the piece's own left and right, top and foot: the clip of the first stroke lies along it
+  vec2 own=vP.xy/(2.*uS.xy)+.5; own.y=1.-own.y;
   vec3 c;
-  if(uMix<.002) c=look(uKa,uMa,uQa,uWash.x,uGa,uv,t);
-  else if(uMix>.998) c=look(uKb,uMb,uQb,uWash.y,uGb,uv,t);
-  else c=mix(look(uKa,uMa,uQa,uWash.x,uGa,uv,t),look(uKb,uMb,uQb,uWash.y,uGb,uv,t),uMix);
+  if(uMix<.002) c=look(uKa,uMa,uQa,uWash.x,uGa,uv,own,t);
+  else if(uMix>.998) c=look(uKb,uMb,uQb,uWash.y,uGb,uv,own,t);
+  else c=mix(look(uKa,uMa,uQa,uWash.x,uGa,uv,own,t),look(uKb,uMb,uQb,uWash.y,uGb,uv,own,t),uMix);
   float sd=box(vP.xy,uS.xy,uS.z), aa=fwidth(sd);
   c=mix(c,uC[1],uK.y*.6/(1.+exp(-1.7*(sd+6.5)/9.)));
   float k=uv.x*.3+uv.y*.7, g=k<.3 ? mix(.34,.05,k/.3) : .05*(1.-k)/.7;
@@ -434,7 +436,7 @@ export function createStage(o: Options): Stage | null {
     for (let k = 0; k < 4; k++) for (let i = 0; i < 4; i++) M[k * 4 + i] = G[i] * L[k][0] + G[4 + i] * L[k][1] + G[8 + i] * L[k][2] + (k === 3 ? G[12 + i] : 0)
   }
   const map = new Float32Array(4), lim = new Float32Array(4)
-  const show = (f: Face, hw: number, hh: number, side: 'a' | 'b') => {
+  const show = (f: Face, c: Num, across: number, up: number, side: 'a' | 'b') => {
     const u = slab.u
     gl.uniform1i(u[side === 'a' ? 'uKa' : 'uKb'], f.k === 'plain' ? 0 : f.k === 'pic' ? 2 : f.clip === LYING ? 3 : 1)
     gl.uniformMatrix3fv(u[side === 'a' ? 'uGa' : 'uGb'], false, (f.g as Ramp).flat())
@@ -443,6 +445,7 @@ export function createStage(o: Options): Stage | null {
     const [bx, by, bw, bh] = f.k === 'film' ? files.clips[f.clip] : files.pics[f.name]
     const lying = f.k === 'film' && f.clip === LYING
     const pw = lying ? bh : bw, ph = lying ? bw : bh
+    const hw = lying ? c[HX] : across, hh = lying ? c[HY] : up
     const zoom = f.k === 'film' ? f.zoom : 1
     // cover the piece without stretching the picture
     const k = Math.max((2 * hw) / pw, (2 * hh) / ph) * zoom
@@ -576,8 +579,8 @@ export function createStage(o: Options): Stage | null {
       gl.uniform4f(u.uUp, ca, sa, 0.5 / hw, 0.5 / hh)
       gl.uniformMatrix3fv(u.uC, false, c.subarray(RIM, RIM + 9))
       gl.uniform1f(u.uMix, q.mix)
-      if (q.mix < 0.998) show(q.a, hw, hh, 'a')
-      if (q.mix > 0.002) show(q.b, hw, hh, 'b')
+      if (q.mix < 0.998) show(q.a, c, hw, hh, 'a')
+      if (q.mix > 0.002) show(q.b, c, hw, hh, 'b')
       gl.uniform2f(u.uWash, q.a.k === 'film' ? q.a.wash : 0, q.b.k === 'film' ? q.b.wash : 0)
       gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0)
       soft.push({

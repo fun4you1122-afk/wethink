@@ -127,46 +127,50 @@
   box-shadow: inset 0 0 calc(0.2 * var(--t)) calc(0.015 * var(--t)) rgba(7, 151, 180, 0.62);
 }
 
-/* the picture inside stays upright while the stroke leans */
-.upright {
+/* Our clip is made for this stroke and leans along with it. In the film it lies
+   on its side, rows and columns swapped, so the picture is turned back here. The
+   numbers are its place in the film. */
+.film {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--t);
+  height: calc(3.8669 * var(--t));
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(1.008);
+  /* its own layer: Safari's engine draws a picture that arrives in pieces wrongly inside a turned one */
+  will-change: transform;
+}
+
+.film img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(3.8669 * var(--t));
+  height: calc(3.2678 * var(--t));
+  max-width: none;
+  transform-origin: 0 0;
+  transform: translate(-57.756%, 0) matrix(0, 1, 1, 0, 0, 0);
+}
+
+/* the same question is asked in HomeHero.tsx */
+@media (min-width: 1024px) and (min-height: 600px) and (min-resolution: 1.2dppx), (min-width: 1800px) {
+  .film img {
+    width: calc(5.7287 * var(--t));
+    height: calc(3.2463 * var(--t));
+    transform: translate(-33.355%, -55.882%) matrix(0, 1, 1, 0, 0, 0);
+  }
+}
+
+/* the light on the glass stays upright while the stroke leans */
+.shine {
   position: absolute;
   left: 50%;
   top: 50%;
   width: calc(2.251 * var(--t));
   height: calc(3.5795 * var(--t));
-  overflow: hidden;
   transform: translate(-50%, -50%) rotate(25.87deg) scale(1.008);
-  /* its own layer: Safari's engine draws a picture that arrives in pieces wrongly inside a turned one */
-  will-change: transform;
-}
-
-.upright::after {
-  content: '';
-  position: absolute;
-  inset: 0;
   background: linear-gradient(157deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0));
-}
-
-/* This clip lies on its side in the film, rows and columns swapped, so the
-   picture is turned back here. The numbers are its place in the film. */
-.upright img {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(7.1032 * var(--t));
-  height: calc(4.602 * var(--t));
-  max-width: none;
-  transform-origin: 0 0;
-  transform: translate(-33.099%, -50%) matrix(0, 1, 1, 0, 0, 0);
-}
-
-/* the same question is asked in HomeHero.tsx */
-@media (min-width: 1024px) and (min-height: 600px) and (min-resolution: 1.2dppx), (min-width: 1800px) {
-  .upright img {
-    width: calc(9.734 * var(--t));
-    height: calc(5.516 * var(--t));
-    transform: translate(-33.333%, -55.882%) matrix(0, 1, 1, 0, 0, 0);
-  }
 }
 
 .hero:not([data-look='wait']) .opener {
