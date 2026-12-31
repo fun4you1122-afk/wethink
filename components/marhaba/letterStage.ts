@@ -212,7 +212,7 @@ void main(){
     }
     // folded paper keeps the light out
     float up=(uv.y-uFold.x)/(uFold.y-uFold.x), top=(uFold.x-uv.y)/uFold.x, low=(uv.y-uFold.y)/(1.-uFold.y);
-    float dark=up<0. ? .15*uF.x*(1.-smoothstep(0.,1.2,top)) : up>1. ? .17*uF.y*(1.-smoothstep(0.,1.2,low))
+    float dark=up<0. ? .11*uF.x*(1.-smoothstep(0.,1.2,top)) : up>1. ? .17*uF.y*(1.-smoothstep(0.,1.2,low))
       : .28*uF.x*(1.-smoothstep(0.,1.1,up))+.26*uF.y*(1.-smoothstep(0.,1.1,1.-up));
     c*=tone(1.-dark);
     vec2 cr=(uv.y-uFold)*uSz.y;
@@ -223,7 +223,7 @@ void main(){
     float crest=exp(-at*at*60.);
     c+=uG.y*crest*(vec3(1.,.93,.76)*.06+gilt*vec3(1.,.86,.52)*.75);
   }
-  c*=tone(min(lit(n,.33),1.03));
+  c*=tone(min(lit(n,.26),1.03));
   o=vec4(clamp(c,0.,1.)*a,a);
 }`
 
@@ -249,7 +249,8 @@ void main(){
   float slow=1.-exp(-1.7*t), sway=slow*i3.y;
   vec3 c=vec3(uO.x+i3.w*u,uO.y,0.)+i1.xyz*u*slow/1.7-vec3(0.,i1.w*u*(t-slow/1.7),0.);
   c.x+=u*sway*sin(t*i3.x+i3.z); c.y+=u*sway*.35*cos(t*i3.x*2.+i3.z);
-  float size=i0.x*u;
+  // they come out small and grow, instead of fading in
+  float size=i0.x*u*mix(.25,1.,smoothstep(0.,.32,t));
   vec3 p=vec3(a.x*.40,a.y-.5,0.); p.z=-.75*(a.y-.4)*(a.y-.4)-.20*a.x*a.x;
   vec3 n=normalize(vec3(.40*a.x/.40,1.5*(a.y-.4),1.));
   mat3 r=turn(normalize(i2.xyz),i2.w*t+i3.z*2.);
@@ -257,7 +258,7 @@ void main(){
   p=c+p*size; vP=a; vN=n;
   // out of focus the further it is from the letter
   float far=abs(p.z)/uV.z;
-  vK=vec4(i0.y,i0.z,smoothstep(.10,.55,far),smoothstep(0.,.18,t)*uO.w);
+  vK=vec4(i0.y,i0.z,smoothstep(.10,.55,far),smoothstep(0.,.05,t)*uO.w);
   if(i0.y>1.5) vK.z=.5+.5*sin(t*i3.x*3.+i3.z*5.);
   gl_Position=vec4(p.xy/uV.xy,0.,1.-p.z/uV.z);
 }`
